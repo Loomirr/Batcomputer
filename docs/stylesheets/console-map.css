@@ -1,0 +1,91 @@
+/* Made by art/export.mjs from the same numbers as the renders. */
+@media (min-aspect-ratio:11/10) and (min-width:700px){
+.on{background-image:url(../assets/console/wide-on.webp)}
+.off{background-image:url(../assets/console/wide-off.webp)}
+.hot.m-download{left:20.973%;top:71.207%;width:11.824%;height:10.574%}
+.press.m-download{left:20.723%;top:70.707%;width:12.324%;height:11.574%;background-image:url(../assets/console/wide-down.webp);background-size:689.711% 302.402%;background-position:18.194% 24.362%}
+.hot.m-set-up{left:36.454%;top:71.207%;width:11.634%;height:10.574%}
+.press.m-set-up{left:36.204%;top:70.707%;width:12.134%;height:11.574%;background-image:url(../assets/console/wide-down.webp);background-size:700.511% 302.402%;background-position:39.393% 24.362%}
+.hot.m-suits{left:51.911%;top:71.207%;width:11.509%;height:10.574%}
+.press.m-suits{left:51.661%;top:70.707%;width:12.009%;height:11.574%;background-image:url(../assets/console/wide-down.webp);background-size:707.802% 302.402%;background-position:60.502% 24.362%}
+.hot.m-characters{left:67.202%;top:71.207%;width:11.556%;height:10.574%}
+.press.m-characters{left:66.952%;top:70.707%;width:12.056%;height:11.574%;background-image:url(../assets/console/wide-down.webp);background-size:705.043% 302.402%;background-position:81.504% 24.362%}
+.hot.m-vehicles{left:20.422%;top:82.058%;width:12.053%;height:10.738%}
+.press.m-vehicles{left:20.172%;top:81.558%;width:12.553%;height:11.738%;background-image:url(../assets/console/wide-down.webp);background-size:677.129% 298.177%;background-position:17.491% 71.18%}
+.hot.m-reference{left:36.197%;top:82.058%;width:11.856%;height:10.738%}
+.press.m-reference{left:35.947%;top:81.558%;width:12.356%;height:11.738%;background-image:url(../assets/console/wide-down.webp);background-size:687.925% 298.177%;background-position:39.159% 71.18%}
+.hot.m-search{left:51.947%;top:82.058%;width:11.726%;height:10.738%}
+.press.m-search{left:51.697%;top:81.558%;width:12.226%;height:11.738%;background-image:url(../assets/console/wide-down.webp);background-size:695.24% 298.177%;background-position:60.732% 71.18%}
+.hot.m-help{left:67.525%;top:82.058%;width:11.775%;height:10.738%}
+.press.m-help{left:67.275%;top:81.558%;width:12.275%;height:11.738%;background-image:url(../assets/console/wide-down.webp);background-size:692.464% 298.177%;background-position:82.193% 71.18%}
+.hot.m-bat{left:82.948%;top:75.632%;width:7.753%;height:14.371%}
+.press.m-bat{left:82.448%;top:74.632%;width:8.753%;height:16.371%;background-image:url(../assets/console/wide-down.webp);background-size:971.096% 213.793%;background-position:98.296% 51.704%}
+.m-run0{left:18.86%;top:65%;width:8.866%;height:12.313%;background-image:url(../assets/console/wide-dim.webp);background-size:958.697% 284.259%;background-position:14.921% 0%}
+.m-run1{left:26.609%;top:65%;width:8.621%;height:12.313%;background-image:url(../assets/console/wide-dim.webp);background-size:986.022% 284.259%;background-position:25.019% 0%}
+.m-run2{left:34.359%;top:65%;width:8.375%;height:12.313%;background-image:url(../assets/console/wide-dim.webp);background-size:1014.95% 284.259%;background-position:35.052% 0%}
+.m-run3{left:42.106%;top:65%;width:8.131%;height:12.313%;background-image:url(../assets/console/wide-dim.webp);background-size:1045.356% 284.259%;background-position:45.02% 0%}
+.m-run4{left:49.818%;top:65%;width:7.982%;height:12.313%;background-image:url(../assets/console/wide-dim.webp);background-size:1064.883% 284.259%;background-position:54.946% 0%}
+.m-run5{left:57.469%;top:65%;width:7.934%;height:12.313%;background-image:url(../assets/console/wide-dim.webp);background-size:1071.366% 284.259%;background-position:64.839% 0%}
+.m-run6{left:65.12%;top:65%;width:7.886%;height:12.313%;background-image:url(../assets/console/wide-dim.webp);background-size:1077.928% 284.259%;background-position:74.72% 0%}
+.m-run7{left:72.77%;top:65%;width:7.835%;height:12.313%;background-image:url(../assets/console/wide-dim.webp);background-size:1084.862% 284.259%;background-position:84.585% 0%}
+.m-l0{left:30.463%;top:69.459%;width:8.507%;height:16.693%;background-image:url(../assets/console/wide-dim.webp);background-size:999.165% 209.67%;background-position:30.02% 24.357%}
+.m-l1{left:45.971%;top:69.459%;width:8.041%;height:16.693%;background-image:url(../assets/console/wide-dim.webp);background-size:1057.096% 209.67%;background-position:49.989% 24.357%}
+.m-l2{left:61.306%;top:69.459%;width:7.917%;height:16.693%;background-image:url(../assets/console/wide-dim.webp);background-size:1073.639% 209.67%;background-position:69.803% 24.357%}
+.m-l3{left:30.093%;top:80.19%;width:8.675%;height:17.077%;background-image:url(../assets/console/wide-dim.webp);background-size:979.816% 204.952%;background-position:29.601% 84.755%}
+.m-l4{left:45.895%;top:80.19%;width:8.192%;height:17.077%;background-image:url(../assets/console/wide-dim.webp);background-size:1037.585% 204.952%;background-position:49.989% 84.755%}
+.m-l5{left:61.519%;top:80.19%;width:8.064%;height:17.077%;background-image:url(../assets/console/wide-dim.webp);background-size:1054.067% 204.952%;background-position:70.213% 84.755%}
+.hot.m-lever{left:7.652%;top:63.639%;width:10.413%;height:26.921%}
+.throw{left:8.5%;top:46%;width:14%;height:47%}
+.throw i:nth-child(1){background-image:url(../assets/console/wide-lever0.webp)}
+.throw i:nth-child(2){background-image:url(../assets/console/wide-lever1.webp)}
+.throw i:nth-child(3){background-image:url(../assets/console/wide-lever2.webp)}
+.throw i:nth-child(4){background-image:url(../assets/console/wide-lever3.webp)}
+.home .screen{position:absolute;left:20.648%;top:11.167%;width:58.704%;height:52.333%;border:0}
+.console{--h:max(min(560px,63.5vw),min(100dvh,63.5vw));height:var(--h);width:calc(var(--h)*1.8)}
+.console::before,.console::after{content:"";position:absolute;top:0;bottom:0;width:100%;background:url(../assets/console/wide-on.webp) 0 0/100% 100%;transform:scaleX(-1);pointer-events:none}.console::before{right:calc(100% - 1px)}.console::after{left:calc(100% - 1px)}.is-off .console::before,.is-off .console::after{background-image:url(../assets/console/wide-off.webp)}
+}
+@media (max-aspect-ratio:11/10),(max-width:699.9px){
+.on{background-image:url(../assets/console/tall-on.webp)}
+.off{background-image:url(../assets/console/tall-off.webp)}
+.hot.m-download{left:2.946%;top:58.923%;width:19.234%;height:13.24%}
+.press.m-download{left:2.696%;top:58.423%;width:19.734%;height:14.24%;background-image:url(../assets/console/tall-down.webp);background-size:506.74% 702.247%;background-position:3.359% 68.124%}
+.hot.m-set-up{left:28.042%;top:58.923%;width:18.867%;height:13.24%}
+.press.m-set-up{left:27.792%;top:58.423%;width:19.367%;height:14.24%;background-image:url(../assets/console/tall-down.webp);background-size:516.342% 702.247%;background-position:34.467% 68.124%}
+.hot.m-suits{left:53.091%;top:58.923%;width:18.699%;height:13.24%}
+.press.m-suits{left:52.841%;top:58.423%;width:19.199%;height:14.24%;background-image:url(../assets/console/tall-down.webp);background-size:520.86% 702.247%;background-position:65.396% 68.124%}
+.hot.m-characters{left:77.82%;top:58.923%;width:18.873%;height:13.24%}
+.press.m-characters{left:77.57%;top:58.423%;width:19.373%;height:14.24%;background-image:url(../assets/console/tall-down.webp);background-size:516.182% 702.247%;background-position:96.208% 68.124%}
+.hot.m-vehicles{left:2.209%;top:74.611%;width:19.541%;height:13.333%}
+.press.m-vehicles{left:1.959%;top:74.111%;width:20.041%;height:14.333%;background-image:url(../assets/console/tall-down.webp);background-size:498.977% 697.691%;background-position:2.45% 86.511%}
+.hot.m-reference{left:27.698%;top:74.611%;width:19.164%;height:13.333%}
+.press.m-reference{left:27.448%;top:74.111%;width:19.664%;height:14.333%;background-image:url(../assets/console/tall-down.webp);background-size:508.544% 697.691%;background-position:34.167% 86.511%}
+.hot.m-search{left:53.139%;top:74.611%;width:18.99%;height:13.333%}
+.press.m-search{left:52.889%;top:74.111%;width:19.49%;height:14.333%;background-image:url(../assets/console/tall-down.webp);background-size:513.084% 697.691%;background-position:65.692% 86.511%}
+.hot.m-help{left:78.249%;top:74.611%;width:19.17%;height:13.333%}
+.press.m-help{left:77.999%;top:74.111%;width:19.67%;height:14.333%;background-image:url(../assets/console/tall-down.webp);background-size:508.388% 697.691%;background-position:97.098% 86.511%}
+.hot.m-bat{left:77.301%;top:34.532%;width:12.134%;height:18.567%}
+.press.m-bat{left:76.801%;top:33.532%;width:13.134%;height:20.567%;background-image:url(../assets/console/tall-down.webp);background-size:761.383% 486.216%;background-position:88.413% 42.214%}
+.m-run0{left:1.668%;top:1.094%;width:13.684%;height:21.008%;background-image:url(../assets/console/tall-dim.webp);background-size:730.802% 476%;background-position:1.933% 1.385%}
+.m-run1{left:13.694%;top:1.094%;width:13.329%;height:21.008%;background-image:url(../assets/console/tall-dim.webp);background-size:750.261% 476%;background-position:15.8% 1.385%}
+.m-run2{left:25.72%;top:1.094%;width:12.974%;height:21.008%;background-image:url(../assets/console/tall-dim.webp);background-size:770.784% 476%;background-position:29.554% 1.385%}
+.m-run3{left:37.745%;top:1.094%;width:12.619%;height:21.008%;background-image:url(../assets/console/tall-dim.webp);background-size:792.462% 476%;background-position:43.196% 1.385%}
+.m-run4{left:49.705%;top:1.094%;width:12.436%;height:21.008%;background-image:url(../assets/console/tall-dim.webp);background-size:804.104% 476%;background-position:56.764% 1.385%}
+.m-run5{left:61.557%;top:1.094%;width:12.43%;height:21.008%;background-image:url(../assets/console/tall-dim.webp);background-size:804.512% 476%;background-position:70.294% 1.385%}
+.m-run6{left:73.408%;top:1.094%;width:12.421%;height:21.008%;background-image:url(../assets/console/tall-dim.webp);background-size:805.056% 476%;background-position:83.819% 1.385%}
+.m-run7{left:85.258%;top:1.094%;width:12.415%;height:21.008%;background-image:url(../assets/console/tall-dim.webp);background-size:805.464% 476%;background-position:97.344% 1.385%}
+.m-l0{left:18.373%;top:55.957%;width:13.755%;height:21.958%;background-image:url(../assets/console/tall-dim.webp);background-size:727.008% 455.423%;background-position:21.303% 71.701%}
+.m-l1{left:43.474%;top:55.957%;width:13.028%;height:21.958%;background-image:url(../assets/console/tall-dim.webp);background-size:767.554% 455.423%;background-position:49.986% 71.701%}
+.m-l2{left:68.242%;top:55.957%;width:12.965%;height:21.958%;background-image:url(../assets/console/tall-dim.webp);background-size:771.284% 455.423%;background-position:78.408% 71.701%}
+.m-l3{left:17.879%;top:71.48%;width:13.98%;height:22.306%;background-image:url(../assets/console/tall-dim.webp);background-size:715.323% 448.306%;background-position:20.784% 92.002%}
+.m-l4{left:43.373%;top:71.48%;width:13.23%;height:22.306%;background-image:url(../assets/console/tall-dim.webp);background-size:755.858% 448.306%;background-position:49.986% 92.002%}
+.m-l5{left:68.524%;top:71.48%;width:13.165%;height:22.306%;background-image:url(../assets/console/tall-dim.webp);background-size:759.596% 448.306%;background-position:78.913% 92.002%}
+.hot.m-lever{left:8.574%;top:22.648%;width:15.143%;height:31.201%}
+.throw{left:0%;top:0%;width:36%;height:52%}
+.throw i:nth-child(1){background-image:url(../assets/console/tall-lever0.webp)}
+.throw i:nth-child(2){background-image:url(../assets/console/tall-lever1.webp)}
+.throw i:nth-child(3){background-image:url(../assets/console/tall-lever2.webp)}
+.throw i:nth-child(4){background-image:url(../assets/console/tall-lever3.webp)}
+.home{overflow:auto}.console{width:min(100vw,820px);height:100dvh;min-height:540px;display:flex;flex-direction:column}.console .screen{order:1;flex:1;z-index:1}.scene{order:2;margin-top:-3vw;position:relative;flex:none;inset:auto;width:100%;aspect-ratio:17.4/12}
+.ch{--t:clamp(15px,4cqw,20px);padding:18px 16px 10px}.ch-home{display:block}.lead{width:auto}.lead h1 img{width:min(100%,360px)}.lead p{margin:10px 0 12px}.menu-list a{padding:.55em .7em}
+.stand{position:relative;width:100%;height:calc(100cqh - 315px);min-height:0;overflow:hidden}.spin{width:min(100cqh - 325px,70cqw)}.sets,.home .finder .hits{grid-template-columns:100%}.foot small{display:none}.gets{flex-direction:column}.get{flex:none}.wake{bottom:auto;top:30dvh}
+}

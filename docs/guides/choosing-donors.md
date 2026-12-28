@@ -1,65 +1,60 @@
 # Choose visual and gameplay donors
 
-The **visual base** is the look. The **gameplay donor** is the playable setup. They can be different,
-but choosing a visual does not adapt all of that NPC's powers, animations or scripted behavior.
+Every suit starts from two characters in the game:
 
-| You want to change… | Start here |
+- The **visual base** is how it looks.
+- The **gameplay donor** is how it plays: moves, gadgets and controls. This one must be playable.
+
+You can mix them. Looking like an NPC doesn't give you that NPC's powers.
+
+| You want to change | Go to |
 | --- | --- |
-| The character's overall appearance | Base → Change visual base |
-| Its native playable setup | Gameplay donor selection during base setup |
-| A shipped body variant | Parts → Native body profiles |
-| Just hair, a cowl, cape or another part | Parts |
-| A material or print without changing geometry | Materials / Textures / Faces |
-| A wholly custom weighted body | The skinned-mesh workshop and its native reference rig |
+| The whole look | Base → Change visual base |
+| How it plays | The gameplay donor list, when you set the base |
+| The body shape | Parts → Native body profiles |
+| Hair, a cowl, a cape | Parts |
+| Colors and prints | Materials, Textures or Faces |
+| The whole body, with your own model | [Import a skinned mesh](skeletal-mesh-proof.md) |
 
-## Start from a known-good base
+## Set up a base { #start-from-a-known-good-base }
 
-1. Create a test suit in a mod, then open **Base**.
-2. Choose the desired indexed visual. A supported cutscene or `_Quest` visual can be used even if it has no playable version.
-3. Choose a compatible **playable** gameplay donor when prompted. NPC appearance is not proof that the NPC has player controls.
-4. Confirm the resulting visual and gameplay names in the Base summary.
-5. Open **View in 3D** and inspect the assembly, then check and build before adding custom edits.
+1. Create a suit in a mod and open **Base**.
+2. Pick the look. Cutscene and `_Quest` characters work too.
+3. Pick a playable gameplay donor if you're asked.
+4. Check that both names are right.
+5. Open **View in 3D**, then build and test before you change anything else.
 
-If the summary unexpectedly says Batman 2025 after you chose Joker, stop there. Update Batcomputer,
-refresh the current assets and part index, and select the exact visual and gameplay donor again.
-Do not keep adding materials to an unintended base.
+Picked Joker but it says Batman 2025? Stop there. Refresh the game files and part index, then choose both again.
 
 ## Joker, Harley and DLC characters
 
-Joker and Harley's installed playable variants can be used as bases. DLC has to be installed on
-the authoring PC, and players need the relevant content too. After installing a pack or changing
-mappings, run **Refresh game assets → Refresh all character assets**, then **Refresh part index**.
-A catalog entry alone cannot supply files from an uninstalled DLC pack.
+You can use any that are installed on your PC. Your players need the same DLC.
 
-If an older Joker/Harley project still has retired unlock references, rebuild it with the current
-tool. Reinstall the whole mod and restart the game, rather than reusing an old packaged trio.
+After installing a DLC, choose **Refresh game assets → Refresh all character assets**, then **Refresh part index**.
+
+If an old Joker or Harley suit is missing in the game, rebuild and reinstall the whole mod.
 
 ## Ivy, Freeze and other NPC visuals
 
-Use the indexed NPC/cutscene visual with a compatible playable donor. Choosing Harley or Joker
-for gameplay does not automatically make every Ivy or Freeze rig, face or gadget compatible.
-Keep native face/material families matched, and treat unusual body/controller combinations as
-experimental. Missing or incompatible native data can still block a base.
+Use the NPC as the look and a playable character for the gameplay. Some NPC bodies, faces and gadgets don't fit every playable character, so
+test them.
 
-For an independent roster entry, create a **custom character**, not only a renamed suit. Keep its
-display name and give it a [unique pawn-tag family](character-identity.md). Then set
-[Normal, Mayhem or Both](character-modes.md) independently of the visual's name.
+To add Ivy or Freeze as their **own** character:
 
-## Native metadata with no authored UI reference
+1. Make a [custom character](custom-characters.md), not only a suit.
+2. Keep the name, but give it a [unique pawn-tag family](character-identity.md).
+3. Choose [Normal, Mayhem or Both](character-modes.md).
 
-Some real playable variants, including Frozen Batman, have a DCMD but omit its default UI
-metadata reference. Batcomputer keeps that variant's DCMD, actor pair, equipment and identity,
-creates the missing UI data from the standard scaffold, and links the generated copy to it.
-Customize the suit's icons normally. This is not a fallback to another character's gameplay.
-If a DCMD does reference a UI asset that is missing from the active extraction, the build still
-stops and asks for a refresh; missing extracted dependencies are not treated as omitted defaults.
+## If a character has no menu data { #native-metadata-with-no-authored-ui-reference }
 
-## Body size is not rig import scale
+A few characters, such as Frozen Batman, have no menu icons in the game's files. Batcomputer makes that part for you. Set the icons as usual.
 
-Supported Minifig/Smallfig profiles use the shared native LEGOfig skeleton but have different body
-proportions and animation compatibility. Pick the body before fitting replacement parts.
-Do not use FBX import scale to turn a minifig into a different body type.
+If the build says menu data is **missing**, refresh the game files.
 
-Check takedowns, normal-enemy vaults, brute slides, traversal and face animation after a body change.
-The Ability workshop's separate **Takedowns…** and **Dodges…** presets can match supported native
-body families. Sharing a skeleton does not guarantee every synchronized animation fits every body.
+## Body size { #body-size-is-not-rig-import-scale }
+
+Minifig and Smallfig bodies share a skeleton but have different proportions. Choose the body before you add parts to it. Never resize an FBX
+model to turn one into the other.
+
+After changing the body, [match its takedowns and dodges](abilities.md#body-size-changes-paired-dodges-and-takedowns), then test fights, gliding
+and faces.

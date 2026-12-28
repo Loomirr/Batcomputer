@@ -2,49 +2,46 @@
 
 ## To make mods
 
-| Requirement | Why it is needed |
+| You need | Why |
 | --- | --- |
-| Windows x64 | Batcomputer is currently a Windows desktop application. |
-| Microsoft Edge WebView2 Runtime | Embedded 3D workshops and the animated Update center use it. |
-| A local LOTDK installation | Batcomputer reads the original IoStore containers and installs test builds into the game. |
-| A matching `.usmap` | Cooked Unreal assets cannot be interpreted safely with mappings from another game build. |
-| Unreal Engine 5.6 | The bundled registry-writer project uses UE 5.6 to create native Asset Registry data. |
-| About 18 GB free for extraction | The full extraction includes characters, animations, localization, and supporting files. |
-| Current, game-build-compatible Loomirr's LOTDK UE4SS | Generated mods depend on its plugin loading and shared `/Game/Mods` discovery configuration. An old minimum version alone does not establish compatibility after a game update. |
+| Windows, 64-bit | Batcomputer is a Windows app. |
+| Microsoft Edge WebView2 | It draws the 3D windows and the update screen. Most PCs already have it. |
+| The game, installed on your PC | Batcomputer reads your game files and installs test builds into it. |
+| A mappings file (`.usmap`) | It tells Batcomputer how to read the game's files. It must match your game version. |
+| Unreal Engine 5.6 | Needed when you build a mod. You can browse and edit without it. |
+| About 18 GB of free space | The copy of the game files that Batcomputer works from is big. |
+| Loomirr's LOTDK UE4SS | The game needs this to load custom mods. Use a version made for your current game version. |
 
-Custom characters using **Mayhem** or **Both** additionally need a compatible framework release
-with integrated character modes API 1. See [Character game modes](../guides/character-modes.md).
-Installed DLC donors also require that DLC on the creator's and player's machines.
+Making a character that works in **Mayhem**? You also need a recent version of the framework. See
+[Character game modes](../guides/character-modes.md). If you use a DLC character, both you and your players need that DLC.
 
 ## Bundled with Batcomputer
 
-- The self-contained .NET desktop runtime.
-- The Oodle-capable `retoc` packaging helper.
-- The Blender native-rig preparation helper under `Tools/SkinnedMesh`.
-- A verified UE 5.6 Asset Registry writer module, plus its source fallback.
-- Game-data indexes and runtime calibration metadata that contain paths and measurements, not game
-  textures or cooked assets.
+- The .NET runtime, so there is nothing extra to install.
+- The tools it uses to unpack and package game files.
+- A helper script for Blender.
+
+It never includes game textures or models.
 
 ## Not bundled
 
-- Game files or extracted content.
-- A `.usmap` file.
+You supply these yourself:
+
+- The game and any files taken from it.
+- A `.usmap` mappings file.
 - Unreal Engine.
-- `oo2core_9_win64.dll`.
+- `oo2core_9_win64.dll`, a file the game's compression needs. It comes with Unreal Engine.
 - Loomirr's LOTDK UE4SS.
 
-Batcomputer normally uses its bundled writer module without compiling anything. If Epic replaces
-the UE 5.6 editor with a different build, the source fallback requires Visual Studio 2022 with the
-**Game development with C++** workload, the **.NET Framework 4.8 SDK**, and the **.NET Framework
-4.8 targeting pack**.
+If your copy of Unreal Engine 5.6 is a different build from the one Batcomputer expects, you may also need Visual Studio 2022.
+Batcomputer tells you if that happens. [Troubleshooting](../help/troubleshooting.md#the-registry-writer-says-win64-is-not-a-valid-platform) lists what to install.
 
 ## To use finished mods
 
-People installing a finished suit mod do **not** need Batcomputer, Unreal Engine, mappings, or your
-extracted workspace. They need:
+Players do **not** need Batcomputer, Unreal Engine or mappings. They need:
 
-1. A compatible game build.
+1. A game version that matches the mod.
 2. Loomirr's LOTDK UE4SS.
-3. Your finished mod release.
+3. The finished mod.
 
 Next: [Install Batcomputer](install.md).

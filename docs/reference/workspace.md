@@ -1,75 +1,53 @@
 # Workspace and files
 
-The default workspace is portable and lives beside `Batcomputer.exe`. Settings can move the large
-workspace and extraction to another drive.
+By default your workspace sits next to `Batcomputer.exe`. You can move it to a bigger drive in Settings.
 
 ```text
 Batcomputer/
   Batcomputer.exe
-  app/
-  Batcomputer.settings.json
+  Batcomputer.settings.json     your settings
   Data/
-    Mappings/
-    Cache/
+    Mappings/                   your .usmap file
   Generated/
-    GameExtracts/
-    NativeSuitModProjects/
-    NativeSuitModBuilds/
-    NativeSuitGuiProjects/
-    VehicleProjects/
-    NativeSuitMaterials/
-    AnimationLibrary/
-      Drafts/
-    VoiceWorkshop/
-    Preview/
-  Runtime/
-  Tools/
+    GameExtracts/               copy of the game files (large)
+    NativeSuitModProjects/      your mods
+    NativeSuitGuiProjects/      your suits and characters
+    VehicleProjects/            your vehicles
+    NativeSuitMaterials/        your materials
+    AnimationLibrary/           your animations
+    VoiceWorkshop/              your voice recordings
+    NativeSuitModBuilds/        finished builds
+    Preview/                    temporary 3D previews
 ```
 
 ## Files to back up
 
-The portable editor contains no LOTDKExpanded or standalone Mode Access DLL. Those game-side
-features come from the separately installed LOTDK UE4SS framework. Batcomputer retains only its
-configuration writer and installed-runtime checks. Its local `Runtime/` state directory is unrelated
-to the old helper source folder.
-
-Back up:
-
 - `Batcomputer.settings.json`
 - `Generated/NativeSuitModProjects`
-- `Generated/NativeSuitGuiProjects` (the project JSON files **and** their per-project subfolders)
+- `Generated/NativeSuitGuiProjects`, including the folders inside it
 - `Generated/VehicleProjects`
-- `Generated/NativeSuitMaterials` for shared generated materials and their dependencies
-- `Generated/AnimationLibrary` when you have imported custom animations
-- The animation-draft and VoiceWorkshop libraries, including original WAVs and voice profiles
-- Project-owned texture sources, OBJ/FBX imports and validated mesh caches
-- Original Blender files and external artwork referenced by those projects
-- Notes stored in the mod project
+- `Generated/NativeSuitMaterials`
+- `Generated/AnimationLibrary`
+- `Generated/VoiceWorkshop`
+- Your own art, OBJ, FBX and Blender files
 
-Back up before changing mappings, replacing the extracted Content folder, or rebasing several
-suits. A new Batcomputer portable can reuse these project folders without copying old cache files.
-
-Custom-character definitions and their child suits use the suit-project storage; don't back up only
-the currently selected variant. When unsure about dependencies, copy the complete workspace first.
-See [Back up and move a workspace](../guides/backups-and-moving.md) for a safe migration.
+Not sure? Copy the whole workspace. See [Back up and move a workspace](../guides/backups-and-moving.md).
 
 ## Rebuildable data
 
-Game extracts, indexes, preview folders, registry-writer caches, and staged builds can be recreated
-from the current game, mappings, projects, and source files. They may still take time to
-regenerate, so keep them when actively developing.
+You can delete these if you need space, but they take time to make again:
 
-Imported source/cooked caches and generated material libraries are **not** disposable preview data.
-Do not delete everything under Generated to clear a viewer cache. Application update transactions
-live separately in `.batcomputer-updates`; they back up app files, not authoring projects.
+- `GameExtracts`
+- `Preview`
+- `NativeSuitModBuilds`
 
-If a base or part replay fails, Batcomputer normally restores the previous generated stage. When
-Diagnostics reports that a recovery backup was retained, keep that exact folder until the project
-opens and passes **Check mod** again.
+Don't empty all of Generated to fix a preview problem. Your own work is in there.
+
+If an error message says a recovery backup was kept, leave that folder alone until the project opens and passes **Check mod**.
 
 ## Game install layout
 
-Generated test installations use the runtime namespace consumed by Loomirr's LOTDK UE4SS:
+A mod isn't one file. Batcomputer installs all of these, and players need all of them:
 
 ```text
 LEGOBatmanLotDK/
@@ -82,7 +60,4 @@ LEGOBatmanLotDK/
     RegistryPlugins/<ModId>Registry/...
 ```
 
-Loomirr's LOTDK UE4SS supplies `LOTDKExpandedCoreRegistry`; suit mods must not replace it.
-
-See [Update or repair a suit](../guides/update-repair-suit.md) before moving an older project to a
-new game dump.
+`LOTDKExpandedCoreRegistry` belongs to Loomirr's LOTDK UE4SS. Your mod must never replace it.

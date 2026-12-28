@@ -1,39 +1,40 @@
-# Held-item model editor
+# Use your own held-item model { #held-item-model-editor }
 
-You can give a held item your own model without changing its attacks. Start with a native item,
-replace its appearance, then test placement and visibility in both ordinary movement and combat.
+Give an item in your character's hand a new look. Its attacks stay the same.
 
 ## Replace a model
 
-1. Open **Abilities → Held items → Edit item → Open model editor**.
-2. Import an OBJ and line it up with the original using position, rotation, and scale.
-3. Toggle the original model to compare the fit. Assign a cooked material to each OBJ material slot.
-4. Choose **Validate bake & use model**.
-5. Save both parent editors and rebuild the suit.
+1. Open **Abilities → Held items**, choose an item and open the model editor.
+2. Import your OBJ file, up to 8 MB.
+3. Line it up with the original model. **W** moves, **R** rotates and **E** resizes.
+4. Choose a material for each part of the model.
+5. Choose **Validate bake & use model**. Some versions of the window call it **Validate & use item**.
+6. Save each window, then build the mod.
 
-The source OBJ is saved with the recipe, so moving the original file won't break later builds. Removing the custom model restores the original mesh when you rebuild. Cancel leaves the saved model alone.
+Your model is saved in the project, so you can move the original file. Remove it to go back to the original item.
 
-## What the preview shows
+## Tips for lining it up { #what-the-preview-shows }
 
-The preview shows geometry, material-slot colors, and the transform used for baking. It isn't a preview of the game's final shaders. The axes mark the mesh origin, not a calibrated hand grip.
-
-Use draggable handles or numeric alignment: **W** moves, **R** rotates and **E** scales, with
-World/Local axes and snapping. Sizing is uniform; the gizmo follows the centered OBJ rather than
-a calibrated hand grip. Current limits are static held items, OBJ files up to 8 MB and uniform
-scale from 0.001 to 1000. Neither alignment method changes native attack sockets or collision.
+- Show the original and your model together, then hide the original.
+- Is it far too big or small? Use **Import size help** to say if it was made in centimeters, meters, millimeters or inches.
+- **Match original size** and **Center on original** give you a good start.
+- The lines in the view mark the middle of the model, not where the hand holds it. Check the grip in the game.
+- Colors in the preview are close, not exact.
 
 ## What stays the same
 
-Changing the model doesn't change hitboxes, damage, animations, or attack timing. Those settings are separate from the item's appearance. The custom mesh is built under the suit's own asset path; it doesn't replace the original game mesh.
+Hits, damage, attack timing and animations don't change, even if your model is bigger.
 
-Extra VFX and status-effect controls are experimental and on hold after crash reports. Don't treat their placement previews as proof that an effect is safe in-game.
+Leave extra effects and on-hit statuses off. They can [crash the game](abilities.md#held-items-and-sword-combat).
 
 ## Before sharing
 
-Check the item in both hands, while moving, and during combat. Save and reopen the project, then rebuild it. An asymmetric test model makes flipped placement easier to spot.
+Test it standing, running, climbing and fighting. Check each hand if you use both.
 
-## Related workflows
+## Is this the right tool? { #related-workflows }
 
-Use [Equipment](equipment-workshop.md) for a selectable gadget, [Abilities](abilities.md) for
-weapon attacks and visibility, and [custom attachments](custom-meshes.md) for a fixed character
-accessory. A hand prop, a gadget and a costume attachment are not interchangeable.
+| You want | Use |
+| --- | --- |
+| Something in the hand | This page |
+| A gadget you can select | [Custom equipment](equipment-workshop.md) |
+| Something fixed to the body, such as a helmet | [Custom static meshes](custom-meshes.md) |

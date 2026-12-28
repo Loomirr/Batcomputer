@@ -1,0 +1,70 @@
+{% set keys = [['download','Download'],['set-up','Set up'],['suits','Suits'],['characters','Characters'],['vehicles','Vehicles'],['reference','Reference'],['search','Search'],['help','Help']] %}
+<!doctype html>
+<html lang="en">
+<head>
+{% include "head.html" %}
+<title>Batcomputer · Modding toolkit for LEGO Batman</title>
+<meta name="description" content="{{ config.site_description | e }}">
+<meta property="og:title" content="Batcomputer">
+<meta property="og:description" content="{{ config.site_description | e }}">
+<meta property="og:image" content="{{ config.site_url }}assets/brand/Header3.png">
+<meta property="og:url" content="{{ config.site_url }}">
+<link rel="canonical" href="{{ config.site_url }}">
+<link rel="stylesheet" href="stylesheets/console-map.css">
+<script>try{if(!sessionStorage.getItem('bc:on')&&!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.className='is-off'}catch{}</script>
+<script defer src="javascripts/home.js"></script>
+</head>
+<body class="home">
+<a class="skip" href="#screen">Skip to the screen</a>
+<div class="cave"><div class="console">
+  <div class="scene">
+    <div class="shot on"></div>
+    {% for i in range(8) %}<i class="lamp m-run{{ i }}"></i>{% endfor %}{% for i in range(6) %}<i class="lamp m-l{{ i }}"></i>{% endfor %}
+    {% for id, name in keys %}<i class="press m-{{ id }}" data-for="{{ id }}"></i>{% endfor %}<i class="press m-bat" data-for="home"></i>
+    <div class="shot off"></div>
+    <div class="throw"><i></i><i></i><i></i><i></i></div>
+    <nav class="keys" aria-label="Console keys">
+      {% for id, name in keys %}<a class="hot m-{{ id }}" data-key="{{ id }}" href="{% if id == 'download' %}{{ config.extra.stable }}{% elif id == 'search' %}docs/{% else %}docs/{{ id }}/{% endif %}"><span class="sr">{{ name }}</span></a>{% endfor %}
+      <a class="hot m-bat" data-key="home" href="./"><span class="sr">Home screen</span></a>
+      <button class="hot m-lever" type="button" data-lever aria-pressed="true"><span class="sr">Power lever</span></button>
+    </nav>
+  </div>
+  <div class="screen"><main class="glass" id="screen" tabindex="-1">
+    <section class="ch ch-home is-live" data-ch="home">
+      <div class="lead">
+        <h1><img src="assets/brand/Header3.png" alt="Batcomputer" width="1791" height="314"></h1>
+        <p>Build suits, characters and vehicles for LEGO Batman: Legacy of the Dark Knight.</p>
+        <ul class="menu-list">
+          <li><a href="getting-started/install/" data-view="brick">Install Batcomputer <small>Start here</small></a></li>
+          <li><a href="getting-started/setup/" data-view="gear">First-time setup</a></li>
+          <li><a href="guides/first-suit/" data-view="suit">Create your first suit</a></li>
+          <li><a href="guides/vehicles/" data-view="car">Build a custom vehicle</a></li>
+        </ul>
+      </div>
+      <div class="stand" aria-hidden="true">
+        <div class="view v-brick is-live"><div class="spin"></div></div>
+        <div class="view v-gear"><img src="assets/icons/Settings.png" alt=""></div>
+        <div class="view v-suit"></div>
+        <div class="view v-car"><img src="assets/console/car.webp" alt=""></div>
+      </div>
+    </section>
+    <section class="ch" id="download" data-ch="download" hidden>
+      <h2>Download</h2>
+      <p>Free for Windows. Get the file named <b>Batcomputer-update-win-x64.zip</b>. It is the full app, for new installs and updates.</p>
+      <div class="gets">
+        <a class="get" href="{{ config.extra.stable }}"><b>1.1 stable</b><span>Best for most people</span></a>
+        <a class="get alt" href="{{ config.extra.beta }}"><b>1.1.1 Beta 5</b><span>Newest features, still being tested</span></a>
+      </div>
+      <p class="more"><a href="getting-started/requirements/">Requirements</a> <a href="getting-started/install/">How to install</a> <a href="releases/1.1.0/">What is in 1.1</a> <a href="releases/1.1.1-beta.5/">What is in Beta 5</a></p>
+    </section>
+    {% for sec in config.extra.sections %}
+    <section class="ch" id="{{ sec.id }}" data-ch="{{ sec.id }}" hidden><h2>{{ sec.title }}</h2><p>{{ sec.line }}</p><div class="sets">{% include "groups.html" %}</div></section>
+    {% endfor %}
+    <section class="ch" id="search" data-ch="search" hidden><h2>Search</h2>{% include "finder.html" %}</section>
+    <footer class="foot"><a href="https://loomirr.dev/">Loomirr</a><a href="{{ config.repo_url }}">GitHub</a><button class="quiet" type="button" data-sound hidden aria-pressed="true">Sound on</button><span class="pad-hint" hidden>A press · B back · Y search</span><small>{{ config.copyright }}</small></footer>
+  </main></div>
+</div></div>
+<p class="wake" aria-hidden="true">Pull the lever</p>
+<p class="sr" role="status" id="say"></p>
+</body>
+</html>

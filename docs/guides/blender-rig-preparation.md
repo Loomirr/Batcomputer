@@ -1,80 +1,60 @@
-# Prepare a native rig in Blender
+# Prepare a rig in Blender { #prepare-a-native-rig-in-blender }
 
-This walkthrough is for the **character skinned-mesh importer**, using a fresh Batcomputer native
-reference. It is not a conversion guide for arbitrary internet rigs. A model that already has
-different bones still needs to be weighted to the native rig.
+This guide gets your model ready for the [character importer](skeletal-mesh-proof.md). You fit your model to the game's skeleton, not the other way
+around.
+
+**The one rule:** never move, scale, rename or delete the game's bones.
 
 ## Before editing
 
-1. Export **native reference + rig (GLB)** from the skinned-mesh workshop for the component you intend to replace.
-2. Keep the GLB and its adjacent `Batcomputer_PrepareBlenderRig.py` together. A copy also ships as `Tools/SkinnedMesh/Batcomputer_PrepareBlenderRig.py` (named `prepare_blender_rig.py` in the source repository).
-3. In Blender, import the GLB using the glTF importer, then save a working `.blend` copy.
-4. Keep the reference geometry available for size and placement comparisons. Do not scale its rig to fit your custom model.
+1. Export **native reference + rig (GLB)** from Batcomputer.
+2. Keep the script `Batcomputer_PrepareBlenderRig.py` next to it. There's also a copy in `Tools/SkinnedMesh`.
+3. Import the GLB into a new Blender file and save it.
 
-Use a new reference if you previously exported with a build that produced a rig much smaller than
-its mesh. Repeatedly applying 0.01 or 100 does not repair inconsistent bind transforms.
+Use a fresh export. Ones from old versions can have a skeleton that's far too small.
 
-## Run the preparation helper once
+## Run the script once { #run-the-preparation-helper-once }
 
-1. Select the imported **armature object** in Object Mode.
-2. Open Blender's **Scripting** workspace and use the Text Editor's **Open** action to load the supplied Python file.
-3. Read the script, then choose **Run Script**. Only run the helper shipped with your Batcomputer download or reference export.
-4. The armature object should now be named **Armature**. The bones keep their native names. Full-character rigs use **Root**; some attachment rigs use **AttachRoot**.
+1. In Object Mode, select the **armature**.
+2. Open the **Scripting** tab and open the script.
+3. Choose **Run Script**.
+4. Check that the armature is now called **Armature**.
 
-The helper prepares the rig's FBX rest-space basis and enables an in-front stick display with bone
-names. It does not create weights or add/remove game bones. It refuses to run twice on the same
-prepared armature. If you need to start again, reimport the untouched reference rather than clearing
-that safeguard and running it again.
+It makes the skeleton easier to see and sets it up for export. It doesn't add weights. If something goes wrong, import the reference again instead of running it
+twice.
 
-!!! note "Object name versus bone name"
-    Rename the armature **object**, not the Root or AttachRoot bone or every bone inside it.
-    An object named after your model can be imported as an unwanted extra root.
-    A tiny Root marker at the feet is normal for a full-character rig; the **whole hierarchy** should still fit the body. An attachment reference may have AttachRoot instead.
+!!! note "A tiny Root marker at the feet is normal"
+    The rest of the skeleton should still match the body. Some parts have a bone called **AttachRoot** instead.
 
 ## Fit and weight the custom mesh
 
-Fit the custom geometry to the reference in **mesh Edit Mode**. Keep the native armature's rest
-pose and scale unchanged. If your mesh has object-level transforms, resolve those on the mesh
-before binding/exporting; do not blindly apply transforms to the whole scene or pose the rig to
-make the model fit.
+1. In **Edit Mode**, move and resize your model to match the reference.
+2. Parent it to the armature and give it weights.
+3. Give every point a weight. A hard piece can follow one bone at 1.0. Parts that bend need a smooth mix.
+4. In **Pose Mode**, move one bone at a time and look for pieces that follow the wrong one.
+5. Clear the pose when you're done. Don't apply it.
 
-Bind the mesh to the prepared armature and assign native bone-named vertex groups. Every exported
-vertex needs suitable weights. A rigid LEGO piece can follow one bone with weight 1.0; regions
-that need to bend require appropriate weighting. Automatic weights are only a starting point and
-can attach nearby disconnected pieces to the wrong bone.
-
-Test in Pose Mode: move one arm, leg or attachment bone at a time. Watch for pieces following the
-wrong limb and isolated vertices stretching away. Clear the test pose afterward. Do not apply a
-test pose as the new rest pose, and do not delete unweighted native hierarchy bones.
+Automatic weights are a good start, but they often stick loose pieces to the wrong bone.
 
 ## Export checklist
 
-Join the intended replacement geometry into one mesh while retaining its UVs, material slots and
-weights. Select only that mesh and its complete armature; leave the reference geometry out.
-
-The supplied helper calls for these FBX settings:
+Join your model into one mesh. Select only that mesh and the armature, then export:
 
 | Setting | Value |
 | --- | --- |
-| Export selection | Only the replacement mesh and its armature |
 | Format | Binary FBX |
-| Armature object name | `Armature` |
-| Only Deform Bones | On; ensure this does not omit required native bones |
+| Selected objects only | On |
+| Armature name | `Armature` |
+| Only Deform Bones | On. Make sure no game bones are missing. |
 | Add Leaf Bones | Off |
 | Armature FBXNode Type | Null |
 | Bake Animation | Off |
-| Apply Modifiers | Off |
+| Apply Modifiers | Off. Apply the ones you need yourself first, but not the armature. |
 
-Prepare any required non-armature geometry modifiers deliberately in your source file first.
-Do not apply the armature deformation as a static mesh. Export with settings that preserve the
-reference's scale and basis; don't add a manual 0.01/100 compensation. Make a small trial import
-before spending time on detailed geometry.
+Don't change the scale to make up for size. Try one quick import before you spend hours on details.
 
 ## Validate in Batcomputer
 
-Return to the same native donor and import with scale **1.0000**. Passing the bone-name/count
-check alone is not enough: the cooker also compares hierarchy and rest transforms. For a failed
-comparison, read the named bone in `rig-comparison.json` rather than changing random export values.
+Import it with the scale at **1.0000**. Batcomputer compares every bone with the original. If one is wrong, `rig-comparison.json` names it.
 
-Continue with [materials, pose checks and the in-game test](skeletal-mesh-proof.md#3-import-and-assign-materials).
-Keep the original `.blend`; the exported FBX is not a substitute for your authoring file.
+Next: [import it and add materials](skeletal-mesh-proof.md#3-import-and-assign-materials). Keep your `.blend` file.

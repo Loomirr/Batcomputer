@@ -35,3 +35,9 @@ or third-party art. Keep player mod releases separate from your authoring instal
 
 For the full packaged notice, see
 [THIRD_PARTY_NOTICES.md](https://github.com/Loomirr/Batcomputer/blob/main/THIRD_PARTY_NOTICES.md).
+
+## This website
+
+- The console artwork uses LEGO part models from the [LDraw Parts Library](https://www.ldraw.org/).
+- Text is set in Archivo and Geist, both under the SIL Open Font License.
+- LEGO is a trademark of the LEGO Group, which does not sponsor, authorize or endorse this site.

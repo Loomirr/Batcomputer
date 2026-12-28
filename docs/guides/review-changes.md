@@ -1,37 +1,24 @@
 # Review and remove edits
 
-Open **Home → Review** to inspect the recorded changes for the current project before building.
-This is the edit history/intent, not a list of everything currently installed in the game.
+**Home → Review** lists every change you made to a project. It's the easy way to find one edit and undo it.
 
 ## Find the edit
 
-1. Load the suit you mean to inspect and check the project name.
-2. Open Review and use the search/category controls to narrow the list.
-3. In detailed-list mode, choose **All statuses**, **applied**, **staged**, or **Other**.
-4. Select a row to read its complete details. **Copy selected detail** is useful for a bug report.
+1. Open the suit you want and check its name.
+2. Open **Review** and search, or pick a category.
+3. Click a row to see the details. **Copy selected detail** is handy for bug reports.
 
-The detailed table shows category, target, recorded status and optionally the recorded time.
-An **applied** status is not a successful in-game test; **staged** does not mean installed.
-Always run **Check mod** and build after editing.
+**Applied** and **staged** only mean that Batcomputer saved the change. They don't mean it works in the game.
 
 ## Remove an unwanted change
 
-1. Back up the project before undoing a large set of changes.
-2. Select the exact edit and read its target/details.
-3. Choose **Remove selected edit**, read the confirmation and continue if it is the intended change.
-4. Let the saved stage rebuild. If replay fails, read the first named donor/part/material error.
-5. Reopen the relevant category, inspect the result in 3D and check/build the mod again.
+1. Back up the project if you plan to undo a lot.
+2. Select the edit and choose **Remove selected edit**.
+3. Wait for the suit to rebuild.
+4. Look at it in 3D, then run **Check mod** and build.
 
-Removing a recorded edit can rebuild more than the one visible component. An unrelated older
-missing donor can therefore stop the operation. Use [Update or repair a suit](update-repair-suit.md)
-instead of repeatedly removing more edits to make the error disappear.
+If it stops with an error, an older part is probably broken. Don't keep deleting edits; [repair the suit](update-repair-suit.md) instead.
 
 ## Choose your preferred view
 
-In **Settings → General**, the Review options let you:
-
-- Enable **Use detailed review list**, or use compact cards instead.
-- Enable **Group review by category**.
-- Show or hide **review timestamps**.
-
-These change how the history is displayed, not the mod's behavior or packaging order.
+In **Settings → General** you can switch between a detailed list and cards, group edits by category, and show times. This doesn't change your mod.

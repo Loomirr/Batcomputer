@@ -1,5 +1,5 @@
 site_name: Batcomputer
-site_url: https://loomirr.github.io/Batcomputer/
+site_url: https://loomirr.dev/Batcomputer/
 site_description: Create suits, equipment, and custom characters for LEGO Batman — Legacy of the Dark Knight
 repo_url: https://github.com/Loomirr/Batcomputer
 repo_name: Loomirr/Batcomputer
@@ -7,25 +7,12 @@ edit_uri: edit/main/docs/
 copyright: Batcomputer is an unofficial community tool and is not affiliated with TT Games, Warner Bros. Games, or the LEGO Group.
 
 theme:
-  name: material
-  language: en
-  logo: assets/brand/Header.png
-  favicon: assets/brand/Icon.ico
-  palette:
-    scheme: slate
-    primary: black
-    accent: amber
-  icon:
-    repo: fontawesome/brands/github
-  features:
-    - navigation.tabs
-    - navigation.sections
-    - navigation.expand
-    - navigation.top
-    - navigation.footer
-    - search.suggest
-    - search.highlight
-    - content.code.copy
+  name: null
+  custom_dir: Tools/Documentation/console
+  static_templates:
+    - 404.html
+  include_search_page: false
+  search_index_only: true
 
 plugins:
   - search
@@ -56,11 +43,16 @@ markdown_extensions:
   - pymdownx.tabbed:
       alternate_style: true
 
-extra_css:
-  - stylesheets/batcomputer.css
-
 nav:
-  - Home: index.md
+  - Website: index.md
+  - Documentation:
+      - All guides: docs.md
+      - Set up: docs/set-up.md
+      - Suits: docs/suits.md
+      - Characters: docs/characters.md
+      - Vehicles: docs/vehicles.md
+      - Reference: docs/reference.md
+      - Help: docs/help.md
   - Getting started:
       - Requirements: getting-started/requirements.md
       - Install Batcomputer: getting-started/install.md
@@ -73,19 +65,19 @@ nav:
       - Change a character's identity: guides/character-identity.md
       - Character game modes: guides/character-modes.md
       - Character 3D workshop: guides/character-workshop.md
-      - Browse parts and attachment recipes: guides/attachment-catalog.md
+      - Browse parts: guides/attachment-catalog.md
       - Update or repair a suit: guides/update-repair-suit.md
       - Review and remove edits: guides/review-changes.md
       - Back up and move a workspace: guides/backups-and-moving.md
       - Materials, textures, and faces: guides/materials-textures-faces.md
       - Character animations: guides/animations.md
       - Suit abilities: guides/abilities.md
-      - Custom held-item models: guides/weapon-model-editor-plan.md
+      - Use your own held-item model: guides/weapon-model-editor-plan.md
       - Custom equipment: guides/equipment-workshop.md
       - Custom vehicles (experimental): guides/vehicles.md
       - Vehicle summon and parked models: guides/vehicle-summon-models.md
-      - Custom static meshes: guides/custom-meshes.md
-      - Skinned meshes (experimental): guides/skeletal-mesh-proof.md
+      - Add your own accessory: guides/custom-meshes.md
+      - Import a body or bending part (experimental): guides/skeletal-mesh-proof.md
       - Prepare a rig in Blender: guides/blender-rig-preparation.md
       - Build, test, and share: guides/build-test-share.md
       - Import and export projects: guides/import-export.md
@@ -110,3 +102,109 @@ nav:
   - Help:
       - Troubleshooting: help/troubleshooting.md
       - Report a problem: help/reporting-issues.md
+
+extra:
+  stable: https://github.com/Loomirr/Batcomputer/releases/tag/v1.1.0
+  beta: https://github.com/Loomirr/Batcomputer/releases/tag/v1.1.1-beta.5
+  sections:
+    - id: set-up
+      title: "Set up"
+      line: "Install the app and connect it to your game."
+      groups:
+        - title: "Start here"
+          items:
+            - {p: "getting-started/requirements", t: "Requirements", d: "What you need before making a mod."}
+            - {p: "getting-started/install", t: "Install Batcomputer", d: "Download, unpack and check the full ZIP."}
+            - {p: "getting-started/setup", t: "First-time setup", d: "Walk through the guided first launch."}
+        - title: "Look after it"
+          items:
+            - {p: "guides/app-updates", t: "Update Batcomputer", d: "Update inside the app, or recover by hand."}
+            - {p: "guides/backups-and-moving", t: "Back up and move a workspace", d: "Keep projects and their files together."}
+    - id: suits
+      title: "Suits"
+      line: "Build, dress and share a suit."
+      groups:
+        - title: "Build a suit"
+          items:
+            - {p: "guides/first-suit", t: "Create your first suit", d: "From an empty mod to a suit in the game."}
+            - {p: "guides/choosing-donors", t: "Choose visual and gameplay donors", d: "Pick who it looks like and who it plays like."}
+            - {p: "guides/attachment-catalog", t: "Browse parts", d: "Find hair, capes, helmets and more."}
+        - title: "Look and moves"
+          items:
+            - {p: "guides/materials-textures-faces", t: "Materials, textures and faces", d: "Change colors, prints, faces and icons."}
+            - {p: "guides/animations", t: "Character animations", d: "Replace one animation at a time."}
+            - {p: "guides/abilities", t: "Suit abilities", d: "Change moves, speed, voice and held items."}
+        - title: "Finish and share"
+          items:
+            - {p: "guides/review-changes", t: "Review and remove edits", d: "See what changed before you build."}
+            - {p: "guides/build-test-share", t: "Build, test and share", d: "Check, build, try it, then package it."}
+            - {p: "guides/import-export", t: "Import and export projects", d: "Choose the right ZIP for each person."}
+            - {p: "guides/update-repair-suit", t: "Update or repair a suit", d: "Reconnect an older suit to your game files."}
+    - id: characters
+      title: "Characters"
+      line: "Add your own playable characters."
+      groups:
+        - title: "Make a character"
+          items:
+            - {p: "guides/custom-characters", t: "Custom characters", d: "Create a separate entry in the roster."}
+            - {p: "guides/character-identity", t: "Change a character’s identity", d: "For characters that share a name with one in the game."}
+            - {p: "guides/character-modes", t: "Character game modes", d: "Set Normal, Mayhem or Both."}
+        - title: "Work in 3D"
+          items:
+            - {p: "guides/character-workshop", t: "Character 3D workshop", d: "Inspect and place every part."}
+            - {p: "guides/npc-appearance-tests", t: "Character replacers", d: "Change a supported character’s look. Experimental."}
+    - id: vehicles
+      title: "Vehicles"
+      line: "Vehicles, equipment and custom models."
+      groups:
+        - title: "Vehicles"
+          items:
+            - {p: "guides/vehicles", t: "Custom vehicles", d: "Fit your own body to a driving base. Experimental."}
+            - {p: "guides/vehicle-summon-models", t: "Vehicle summon and parked models", d: "Change the model that builds itself."}
+        - title: "Equipment"
+          items:
+            - {p: "guides/equipment-workshop", t: "Custom equipment", d: "Make equipment that belongs to one suit. Experimental."}
+            - {p: "guides/weapon-model-editor-plan", t: "Use your own held-item model", d: "Swap the sword, bat or prop in hand."}
+        - title: "Bring your own model"
+          items:
+            - {p: "guides/custom-meshes", t: "Add your own accessory", d: "Add your own helmet or accessory."}
+            - {p: "guides/skeletal-mesh-proof", t: "Import a body or bending part", d: "Use a rigged FBX model. Experimental."}
+            - {p: "guides/blender-rig-preparation", t: "Prepare a rig in Blender", d: "Fit your model to the game's skeleton."}
+    - id: reference
+      title: "Reference"
+      line: "Settings, files, limits and versions."
+      groups:
+        - title: "Look it up"
+          items:
+            - {p: "reference/workspace", t: "Workspace and files", d: "Where projects and settings live."}
+            - {p: "reference/settings", t: "Settings and preview performance", d: "Paths, preview quality and cleanup."}
+            - {p: "reference/compatibility", t: "Compatibility and limits", d: "What is supported today."}
+            - {p: "reference/faq", t: "Frequently asked questions", d: "Short answers to common questions."}
+        - title: "Versions"
+          items:
+            - {p: "releases/1.1.1-beta.5", t: "1.1.1 Beta 5", d: "Latest beta."}
+            - {p: "releases/1.1.0", t: "1.1 stable", d: "Latest stable release."}
+            - {p: "reference/changelog", t: "Changelog", d: "Every change in one list."}
+            - {p: "releases/1.1.1-beta.4", t: "1.1.1 Beta 4", d: ""}
+            - {p: "releases/1.1.1-beta.3", t: "1.1.1 Beta 3", d: ""}
+            - {p: "releases/1.1.1-beta.2", t: "1.1.1 Beta 2", d: ""}
+            - {p: "releases/1.1.1-beta.1", t: "1.1.1 Beta 1", d: ""}
+            - {p: "releases/1.1.0-beta.3", t: "1.1 Beta 3", d: ""}
+            - {p: "releases/1.1.0-beta.2", t: "1.1 Beta 2", d: ""}
+            - {p: "releases/1.1.0-beta.1", t: "1.1 Beta 1", d: ""}
+            - {p: "releases/1.0.0", t: "1.0 stable", d: ""}
+        - title: "Legal"
+          items:
+            - {p: "reference/third-party-notices", t: "Third-party notices", d: "Licenses for what ships with the app."}
+    - id: help
+      title: "Help"
+      line: "Fix a problem or report one."
+      groups:
+        - title: "Get unstuck"
+          items:
+            - {p: "help/troubleshooting", t: "Troubleshooting", d: "Work through setup, build and viewer problems."}
+            - {p: "reference/faq", t: "Frequently asked questions", d: "Short answers to common questions."}
+            - {p: "guides/update-repair-suit", t: "Update or repair a suit", d: "For suits that stopped loading."}
+        - title: "Tell us"
+          items:
+            - {p: "help/reporting-issues", t: "Report a problem", d: "What to include in a bug report."}

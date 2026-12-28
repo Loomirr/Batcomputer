@@ -1,70 +1,53 @@
 # Settings and preview performance
 
-Open **Settings** from the main menu. Use **Paths**, **General**, **Visual**, and **Preview**
-for their respective options, then choose **Save**. The displayed version links to Updates.
+Open **Settings** from the main menu. Choose **Save** when you're done.
 
 ## Path indicators
 
-Hover over a status dot for the resolved path and the reason behind it.
+Each path has a colored dot. Hover over it to see the folder in use and any problem.
 
-| Indicator | Meaning |
+| Dot | Meaning |
 | --- | --- |
-| Green | The configured or automatically resolved path passed its basic checks |
-| Grey | An output/staging location is created on demand; it is not a missing required input |
-| Red | A required file/folder is missing, invalid or incompatible |
+| Green | The path looks right |
+| Grey | The folder will be created when it's needed |
+| Red | Something is missing or wrong |
 
-A blank field can mean **automatic**, not broken. The hover text tells you which location will
-actually be used. Green does not certify that every asset has extracted, that a DLL will load,
-that a folder is writable, or that a mod will work in-game.
+A blank path means Batcomputer picks it for you. Green means the path is right, not that a mod will work in the game.
 
-- **Mappings:** an existing non-empty `.usmap`; it still must match your installed game build.
-- **Unreal Engine:** a UE 5.6 root with the command-line editor, not a random Engine subfolder.
-- **Game Paks:** the game's container folder with `global.utoc` and pakchunk containers, not `~mods`.
-- **Extracted Content:** the Content root containing `Characters`, not an unrelated parent folder.
-- **Oodle runtime:** your local DLL; the runtime is not bundled or downloaded for you.
-- **Workspace / extraction output:** writable destinations for projects and generated data.
-
-See [Setup](../getting-started/setup.md) before changing these paths.
+- **Mappings:** a `.usmap` file that matches your game version.
+- **Unreal Engine:** the main folder of a 5.6 install.
+- **Game Paks:** the game's `Content\Paks` folder, not `~mods`.
+- **Extracted Content:** the folder that has `Characters` inside it.
+- **Oodle runtime:** your own copy of the DLL.
+- **Workspace** and **extraction output:** folders you can write to.
 
 ## General
 
-**Run first-time setup again** reopens the guided path/extraction workflow.
+- **Run first-time setup again** reopens the setup guide.
+- **Keep previous asset extracts** keeps the old copy of the game files when you refresh. Turn it off to save a lot of space. Never store your own files inside an extraction folder.
+- **Clean generated 3D previews automatically** deletes old previews. Leave it on.
+- **Review options** change how [Review](../guides/review-changes.md) looks.
+- **Build storage** controls the [build cache](../guides/build-test-share.md#repeat-builds-and-disk-space).
 
-**Keep previous asset extracts** retains the old dump when refreshing. Turning it off allows the
-replaced dump to be deleted, saving substantial space. Back up authoring projects first and do not
-store your own source files inside an extraction folder.
-
-**Clean generated 3D previews automatically** removes older generated preview folders before the
-next preview. Turn it off only if you need those models/textures for inspection; it is not a project backup setting.
-
-Review options control the detailed table, category grouping and timestamps. See
-[Review and remove edits](../guides/review-changes.md). Developer research tools are optional and
-not required for ordinary mod creation.
+You don't need the developer research tools to make mods.
 
 ## Visual
 
-Choose **Classic**, **Alternate** or **Mayhem Mode** for the header/accent theme. This does not
-change a character's game mode. Disable **Enable animations** if you prefer less UI motion.
-The minifig character-panel option in General changes the editor's presentation, not the game model.
+Choose **Classic**, **Alternate** or **Mayhem Mode** colors. This only changes how Batcomputer looks, not your character's game mode.
+Turn off **Enable animations** if you want less movement.
 
 ## Preview
 
-| Setting | What it changes |
+| Setting | What it does |
 | --- | --- |
-| Preview quality | Vehicle renderer resolution: Memory saver, Balanced or High detail |
-| Viewer frame-rate cap | Rendering cap: 30, 60, 120 FPS or unlimited |
-| Detailed attachment budget | Number of detailed vehicle attachments kept loaded; older selections become markers |
-| Vehicle geometry cache | Size limit for the rebuildable vehicle GLB cache |
-| Protect against oversized custom bodies | Uses the donor shell for an oversized body's offline preview |
-| Custom-body safe limit | Cooked-file threshold used by that protection, not a RAM limit |
+| Preview quality | How sharp the vehicle preview is |
+| Viewer frame-rate cap | 30, 60, 120 or no limit |
+| Detailed attachment budget | How many vehicle parts show in full detail at once |
+| Vehicle geometry cache | How much space saved vehicle previews can use |
+| Protect against oversized custom bodies | Shows the original car instead of a very large custom body |
+| Custom-body safe limit | How large a body can be before that protection starts |
 
-For a slow vehicle workshop, start with **Memory saver**, **30 FPS** and a smaller detailed-part
-budget. Leave oversized-body protection on unless you understand the memory cost. Reopen the
-workshop after changing these settings. Seeing the donor shell under this protection does **not**
-mean your custom body was removed from the build.
+**Is the vehicle workshop slow?** Try **Memory saver**, **30 FPS** and a smaller part budget, then reopen it. Turn off
+**Part meshes** too.
 
-Preview settings do not reduce your exported mesh or change final in-game materials. They also do
-not fix invalid FBX weights or rest-pose mismatches.
-
-The vehicle workshop's **Part meshes** toggle can keep all visible attachment meshes loaded,
-overriding the normal detail budget. Turn it off again if memory use or frame rate becomes poor.
+These settings only change the preview. If you see the original car instead of yours, your custom body is still in the mod.

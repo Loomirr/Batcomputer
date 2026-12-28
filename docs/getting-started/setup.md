@@ -1,94 +1,65 @@
 # First-time setup
 
-Batcomputer opens a guided setup on first launch. You can run it again later from **Settings →
-General → Run first-time setup again**.
+Batcomputer walks you through this the first time you open it. To see it again, choose
+**Settings → General → Run first-time setup again**.
 
 ![Batcomputer first-time setup window](../assets/screenshots/first-run-wizard.jpg){ .bc-doc-shot loading=lazy }
 
 ## 1. Workspace folder
 
-Leave this blank to keep the workspace beside `Batcomputer.exe`, or select a writable folder on a
-drive with enough space. The workspace contains your projects, extracts, indexes, previews, and
-builds.
+This is where your projects and the big copy of the game files go. Leave it blank to keep everything next to
+`Batcomputer.exe`, or pick a folder on a drive with more space.
 
 ## 2. Mappings (`.usmap`)
 
-Choose mappings made for the **currently installed game build**. Batcomputer copies the selected
-file into its own `Data\Mappings` folder so the portable does not depend on a temporary download
-location.
-
-The repository's [mapping download page](https://github.com/Loomirr/Batcomputer/tree/main/.usmap)
-lists the verified game build and checksum. Compare that build before downloading; the stable
-filename does not mean the file works with every old or future game version.
+Mappings tell Batcomputer how to read the game's files. Get the file that matches **your game version** from the
+[mapping download page](https://github.com/Loomirr/Batcomputer/tree/main/.usmap). The page lists the game version it was tested with.
 
 !!! warning "After a game update"
-    Refresh the `.usmap`, then run a fresh character extraction before rebasing or packaging suits.
-    Old cooked donors can parse successfully and still be incompatible with the updated game.
-    See [Update or repair a suit](../guides/update-repair-suit.md) for the full order.
+    Get new mappings and refresh the game files before you build again. Old files can seem fine in Batcomputer and still
+    break in the game. [Update or repair a suit](../guides/update-repair-suit.md) has the full order.
 
 ## 3. Game `Content\Paks` folder
 
-Select:
+Select this folder inside your game install:
 
 ```text
 ...\LEGOBatmanLotDK\Content\Paks
 ```
 
-The extraction reads the game's original top-level containers. It ignores nested `~mods` content
-so installed mods cannot contaminate the base-game donor index.
+Batcomputer only reads the original game files here. It ignores mods in `~mods`.
 
 ## 4. Extracted game Content
 
-If you already have a current Content extraction, select it. Otherwise leave the field blank and
-accept the full extraction offered at the end of setup.
+"Extracting" means making a readable copy of the game's files. If you already have an up-to-date copy, select it.
+Otherwise leave this blank and accept the full extraction at the end.
 
-Both first-time extraction and **Refresh all character assets** include every character asset, the
-full shared `Content/Characters/Materials` tree, shared animation, localization, supporting
-metadata, and the equipment/glider materials stored under `Content/Models/Gadgets`. When installed,
-Batcomputer also mounts `Content\DLC` together with the base containers. DLC Batcave display assets
-are extracted under `Content\AdditionalContent`; the actual playable and cutscene characters are
-extracted from their own `Plugins\GameFeatures\<pack>\Content` mounts. Both trees feed the base
-picker, part index, material browsers, and Research. Only packs installed on that PC can appear.
-The full extraction uses roughly 18 GB or more and can take several minutes.
-
-The temporary combined mount uses Windows file links and never moves or edits the installed
-containers. The workspace and extraction output may be on a different drive: Batcomputer places
-the disposable link folder on the game drive when needed, then removes it after extraction. Normal
-NTFS game installs do not require Windows Developer Mode.
-
-Batcomputer reads the **active extracted Content** path shown in Setup. An old or empty
-`ExtractedPakData` folder beside a previous portable build is not an extraction destination unless
-you explicitly selected it.
+- It needs about 18 GB and takes several minutes.
+- It includes installed DLC. A DLC you own but haven't downloaded can't be included.
+- Your game files are never moved or changed.
+- The copy can go on a different drive from the game.
 
 ## 5. Unreal Engine 5.6
 
-Select the UE 5.6 installation root. Batcomputer verifies the bundled registry writer against that
-editor's `BuildId` and reuses it for later builds. A matching Epic UE 5.6 installation does not need
-to compile the writer.
+Select the main folder of your Unreal Engine 5.6 install. You can skip this while you look around, but you need it to build a mod.
 
-If the editor has a different `BuildId`, Batcomputer falls back to compiling the included source and
-reports any missing Visual Studio component by name.
-
-You can skip UE while browsing and assembling, but you need it to build a mod.
+If Batcomputer needs anything else, such as a Visual Studio component, it names it.
 
 ## 6. Oodle runtime
 
-Select `oo2core_9_win64.dll` from your own compatible UE installation when reading Oodle-compressed
-game data or using Oodle compression. The bundled helper does not include or automatically download
-that proprietary runtime. Batcomputer uses your selected copy locally and does not include it in
-generated mods or application releases.
+Select `oo2core_9_win64.dll` from your Unreal Engine install. The game's files are compressed with Oodle, and Batcomputer
+isn't allowed to include this file. It stays on your PC and is never added to your mods.
 
-The [Settings reference](../reference/settings.md) explains the path indicators. Hover over a dot
-to see the resolved path and its checks; green is not proof of a complete extraction or successful build.
+## Finish: extract the files { #confirm-the-extraction }
 
-## Confirm the extraction
+Choose **Extract assets** and wait for all three steps:
 
-When setup finishes, choose **Extract assets**. Wait for all three milestones:
+1. The game files are copied with no failures.
+2. The files are checked with no errors.
+3. The lists of parts and templates are built.
 
 ![First-time game asset extraction](../assets/screenshots/game-asset-extraction.jpg){ .bc-doc-shot loading=lazy }
 
-1. IoStore extraction completes without failed assets.
-2. UAssetAPI validation completes without parse errors.
-3. Template and part indexes rebuild successfully.
+That's it. Now [create your first suit](../guides/first-suit.md).
 
-You are then ready to [create your first suit](../guides/first-suit.md).
+Not sure about a path? Hover over its dot in Settings. [Settings](../reference/settings.md#path-indicators) explains the colors.

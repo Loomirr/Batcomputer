@@ -1,51 +1,34 @@
 # Change a character's identity
 
-Your character can be called **Poison Ivy** or **Mr Freeze** without borrowing the game's reserved
-NPC pawn-tag family. The display name, project ID and pawn-tag family have different jobs.
+If your character shares a name with one already in the game, such as **Poison Ivy** or **Mr Freeze**, the game can mix them up and hide yours.
+Fix it by changing the pawn-tag family. You can keep the name.
 
-| Field | Purpose | Change after creation? |
+| Field | What it is | Can you change it? |
 | --- | --- | --- |
-| Display name | The readable name | Yes |
-| Character/project ID | Stable saved-project and generated-asset identity | No |
-| Pawn-tag family | Runtime grouping for the character and its suits | Yes, on the character definition |
-| Gameplay donor | Native playable behavior used as the starting point | Separate from the character's name and tag family |
-
-Changing the family does not require remaking the character or renaming its display name.
+| Display name | The name players see | Yes |
+| Character ID | How Batcomputer finds your files | No |
+| Pawn-tag family | How the game groups your character and its suits | Yes |
+| Gameplay donor | The character it plays like | Yes, separately |
 
 ## Example: give Poison Ivy a unique family
 
-Suppose the character ID is `PoisonIvy` and the display name is **Poison Ivy**. A unique family such
-as `MMPPoisonIvy` produces the default tag `Pawns.Playable.MMPPoisonIvy.PoisonIvy`.
-The display name stays **Poison Ivy**. Use your own distinctive prefix instead of copying an
-example already used by another mod.
+The game already uses the family `PoisonIvy`. We'll use `MMPPoisonIvy` and keep the name **Poison Ivy**. Choose your own letters at the front, so you
+don't match someone else's mod.
 
-1. Back up the mod and its character/suit projects.
-2. Open **Characters** and load the character's **default definition**, not one of its extra suits.
+1. Back up the mod.
+2. Open **Characters** and open the **character itself**, not one of its extra suits.
 3. Choose **Character identity & modes**.
-4. Change the pawn-tag family to a unique value using letters and numbers, starting with a letter. Leave the project ID unchanged.
-5. Check the display name and mode choice, then save. Batcomputer updates the saved child-suit tags with the parent family.
-6. Reopen an extra suit and check that it belongs to the updated family.
-7. Run **Check mod** and rebuild the whole mod, including the default character and its enabled suits.
-8. Replace the old installed release completely and cold-launch the game. Do not keep a second old build with the previous identities installed.
+4. Change **Pawn-tag family**. Use letters and numbers, and start with a letter.
+5. Save. Its extra suits change too.
+6. Run **Check mod** and rebuild the whole mod.
+7. Remove the old version of the mod, install the new one and restart the game.
 
-Native families such as `PoisonIvy` and `MrFreeze` are reserved. Reusing them for an independent
-character can collide with native discovery even when the cooked assets themselves are readable.
-An extra suit inherits its custom parent's family; edit the parent rather than trying to split a
-child into a new roster entry.
+## What stays unchanged? { #what-stays-unchanged }
 
-## What stays unchanged?
+The name, the ID and your progress stay the same. You may need to select the character again in the game.
 
-The character/project ID and generated asset identity stay stable. The family edit is not a
-progression reset or a save-game migration. Existing saved selections that refer to an old tag may
-need to be reselected in-game. Keep the old release and a save backup when testing an already
-published character.
-
-Keep the default character and its child suits in the same mod. Shipping the same default
-definition in two separately installed releases creates another identity collision.
+Keep the character and its suits in one mod. Don't put the same character in two mods.
 
 ## If the character still does not appear
 
-A unique tag solves identity collisions, not every discovery problem. Check the character's
-[mode choice and installed framework](character-modes.md), install the full release bundle
-including registry/tag files, and test after a complete game restart. Do not reset the game save
-as the first troubleshooting step.
+Check its [game mode and framework](character-modes.md), install the whole mod and restart the game. Don't reset your save.

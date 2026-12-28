@@ -1,29 +1,23 @@
 # Character replacers (experimental)
 
-Replacers use the **existing suit editor**, not a separate workshop.
+A replacer changes how an existing character looks, everywhere that character appears. It doesn't add a new suit to the menu.
 
-1. Open **Replacers → New replacer** and select the exact original character variant to override.
-2. Name the project. Edit its appearance using the usual **Materials**, **Faces**, **Textures** and **Parts** tools.
-3. Save and add the project to a mod through the normal mod content picker. **Build mod** can also create a mod for a project that has none yet.
-4. Build, install or ZIP through the usual controls. **View in 3D** remains available; there is no separate embedded replacer viewer.
+1. Open **Replacers → New replacer** and pick the exact character to change.
+2. Name it, then change **Materials**, **Faces**, **Textures** and **Parts** as usual.
+3. Save it and add it to a mod.
+4. Build and test like any other mod.
 
-The base identifies the original Blueprint, not a new playable donor. Playable, quest and cutscene variants are separate targets. Replacing one does not automatically replace its siblings. Two enabled projects overriding the same target are rejected.
+A character can have separate versions for playing, quests and cutscenes. Changing one doesn't change the others.
 
-## Appearance-only output
+## It only changes the look { #appearance-only-output }
 
-Authoring uses mod-local working copies; extracted game assets remain untouched. At build time the edited Blueprint is restored to the original package/class identity. Non-visual properties, import identities, export metadata and opaque data are checked before writing and again after cooked reload.
+Voice, moves, gadgets, AI and quests stay as they are. Your game files aren't overwritten. Remove the mod and the original look comes back.
 
-Replacers create no new PawnTags, suit-menu entries, DCMD/UIMD assets, voices, equipment loadouts or animation/ability overrides. The builder rejects those declarations even if a project file is edited manually. Original AI, dialogue, quest logic and gameplay stay attached to the original character.
+## Limits { #current-safety-limits }
 
-Replacement-only mods do not generate an Asset Registry plugin. Mixed mods still register their ordinary characters, suits and vehicles.
+- It works for base game characters, not DLC ones yet.
+- You can change materials, swap parts and move them. Adding completely new parts may fail.
+- Two mods that change the same character conflict. So do two replacers in one mod.
+- Back up your save, and test quests and cutscenes in the game.
 
-## Current safety limits
-
-- Concrete base-game `/Game/Characters` Blueprints only. DLC targets and inherited-only component authoring need more work.
-- Material, compatible existing-mesh and visual placement changes use the shared tools. Structural edits that change the Blueprint export/component layout currently fail visual-only verification; adding new attachments is not yet certified.
-- Custom visual dependencies come from the prepared project. Missing or ambiguous sources and non-visual custom dependencies block builds.
-- In-game testing is required, especially for quest/cutscene variants and mesh proportions. Offline checks do not establish quest compatibility.
-
-Installed mods override assets through game loading; they do not overwrite original game files. Removing the mod restores the base appearance. Other mods overriding the exact same Blueprint conflict. Back up saves before testing.
-
-Older experimental `.replacement.json` files remain supported by the internal `--build-character-replacer` diagnostic, but are not normal suit-editor projects and are not automatically migrated. Those files are left untouched.
+Older `.replacement.json` files don't open here. They are left alone.

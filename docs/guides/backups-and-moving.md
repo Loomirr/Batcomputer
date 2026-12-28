@@ -1,50 +1,44 @@
 # Back up and move a workspace
 
-Projects are more than their JSON recipes. Imported images, model caches, shared materials and
-animation libraries can live beside them. Keep those together when making a backup.
+Your workspace holds everything you make. A project is more than one file: it also uses your images, models, materials and
+animations. Keep them together.
 
-## Before a big edit or update
+## Make a backup { #before-a-big-edit-or-update }
 
-1. Save your work, close Batcomputer and note the paths in **Settings → Paths**.
-2. Copy **Batcomputer.settings.json** and the workspace's **Generated** folder to a separate backup location.
-3. Keep your mappings and any external source art, FBXs and Blender files too.
-4. Preserve `AnimationLibrary` (including `Drafts`), `VoiceWorkshop` (profiles and imported WAVs), and shared generated-material libraries. Keep external Blender projects and icon-template JSONs too.
+Do this before a big edit, an update or a game update.
 
-Backing up all of Generated is the simplest approach, but includes potentially large extracts,
-previews and builds. For a smaller backup, use the [workspace inventory](../reference/workspace.md)
-and preserve all authoring dependencies—not just the project JSON.
+1. Save your work and close Batcomputer.
+2. Copy **Batcomputer.settings.json** and the **Generated** folder somewhere safe.
+3. Also copy your mappings, and any art, FBX or Blender files you keep elsewhere.
 
-An **editable creator copy** is useful for supported mod handoffs. It is not a full workspace backup
-and currently cannot transfer imported animation libraries.
+Copying all of Generated is the easy way, but it can be large. To save space, copy only the folders listed in
+[Files to back up](../reference/workspace.md#files-to-back-up).
+
+An **editable copy** is for giving a mod to another creator. It isn't a full backup, and it can't include imported animations.
 
 ## Move only the application
 
-If projects already live in an external workspace, extract Batcomputer into the new application
-folder, copy its settings, then verify the paths before opening a project. Do not delete the
-workspace; the new application can keep using it.
+If your workspace is already in its own folder:
 
-If you used the default workspace beside the EXE, copy its project data into the new location as
-well. Check for explicitly saved paths still pointing to the old folder. Keeping the old portable
-until a project successfully opens and rebuilds makes recovery much easier.
+1. Extract Batcomputer into the new folder.
+2. Copy your settings file across.
+3. Check the paths in Settings, then open a project.
+
+If your projects are next to the EXE, copy those too. Keep the old folder until a project opens and builds in the new place.
 
 ## Move the workspace to another drive
 
-1. Close Batcomputer and **copy** the workspace to the new writable location. Keep the old one for now.
-2. Open Batcomputer and update **Settings → Paths → Workspace folder**.
-3. Check the extracted Content, extraction-output, mappings and export-staging paths separately. Changing the workspace field does not guarantee every explicit path changed.
-4. Open a copied project and inspect materials, source textures and custom meshes.
-5. Run **Check mod** and rebuild. Confirm any recook uses the copied source files.
-6. Keep both copies until you have tested the rebuilt mod in-game.
+1. Close Batcomputer and **copy** the workspace to its new place. Don't delete the old one yet.
+2. Change **Settings → Paths → Workspace folder**.
+3. Check the other paths on that page. They don't all change by themselves.
+4. Open a project and look at its materials, textures and custom models.
+5. Run **Check mod**, build, and test in the game.
+6. Now you can delete the old copy.
 
-Batcomputer can relocate some known project-owned paths, but arbitrary external source locations
-are not guaranteed to move automatically. Restore a missing source or use that editor's replace/
-reimport action; do not patch random paths inside a cooked asset.
+If something is missing, use **Reimport** or **Replace** in the editor that made it.
 
 ## What can be regenerated?
 
-Preview output and indexes can be rebuilt. Native extracts can be recreated from the matching game
-and mappings. Do not treat imported animation libraries, custom material libraries, texture source
-folders or skinned-mesh caches as disposable just because they are below Generated.
+Batcomputer can rebuild previews, part lists and the copy of the game files.
 
-Update-center backups restore **application files only**. They do not restore deleted projects or
-earlier versions of artwork. Keep your authoring backup separately from the app's update transactions.
+It can't rebuild your imported animations, materials, texture images or custom models. Don't delete those just because they are inside Generated.

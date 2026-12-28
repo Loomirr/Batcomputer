@@ -1,65 +1,40 @@
 # Create your first suit
 
-This walkthrough makes a suit for an existing character. To create a separate roster entry,
-use [Custom characters](custom-characters.md). If you are unsure which base supplies appearance
-versus gameplay, read [Choose visual and gameplay donors](choosing-donors.md) first.
+This guide takes you from an empty mod to a suit you can wear in the game. It uses parts the game already has, so you don't need any art.
+Get this working once before you add your own textures or models.
 
-This tutorial starts with the game's existing assets. Test one simple suit in-game before adding
-custom textures or meshes.
+Want a whole new character instead? Make a suit first, then read [Custom characters](custom-characters.md).
 
 ## 1. Create the mod
 
-From **Home**, create a mod and set:
+A mod is the package players install. It can hold one suit or many. On **Home**, create a mod and fill in:
 
-- **Display name:** the player-facing release name.
-- **Mod ID:** a stable technical identifier with no spaces.
-- **Description:** a short summary of the collection.
+- **Display name:** the name people see.
+- **Mod ID:** a short name with no spaces. Players never see it.
+- **Description:** one line about the mod.
 
-A mod can contain one suit or many suits. Shared files such as its StringTable are generated once
-for the whole mod.
-
-!!! danger "Do not casually rename a published Mod ID"
-    The Mod ID controls pak, registry, StringTable, runtime-manifest, and install paths. Batcomputer
-    can migrate a local project, but changing it after release is a breaking identity change.
+!!! danger "Don't change the Mod ID after you share a mod"
+    The game uses it to find your files. Changing it later makes it a different mod.
 
 ## 2. Add a suit
 
-Create a suit inside the active mod. Give it a unique suit ID and display name.
+Create a suit inside your mod. Give it a display name and its own suit ID.
 
 ## 3. Choose the base and body
 
-Batcomputer separates two jobs that the game often stores in different assets:
+You make two choices here:
 
-- **Visual base:** supplies the visible character assembly. This can be a playable, cutscene, or
-  supported extracted `_Quest` character.
-- **Gameplay donor:** supplies gameplay-facing playable behavior and metadata.
+- **Visual base:** who your suit looks like.
+- **Gameplay donor:** a playable character whose moves, gadgets and controls it uses.
 
-Use this order:
+They can be the same character. [Choosing donors](choosing-donors.md) helps if you want to mix.
 
-1. Open **Base** and pick the character whose appearance you want. This is the visual base.
-2. If Batcomputer opens the playable picker, choose the character whose movement, combat,
-   equipment, and normal animation style you want to keep. This is the gameplay donor. A cutscene,
-   `_Quest`, or NPC visual is not a substitute for this playable donor.
-3. Choose **Use as base** and wait for both generated character roles and the saved-edit replay to
-   finish.
-4. Open **Parts** → **Native body profiles**. Leave the detected profile selected for an ordinary
-   character. Choose another profile only when the visual character really uses that shipped body,
-   such as Minifig 08, Smallfig, headless, armless, no-left-hand, or no-upper-body.
-5. For a reduced body, add the visual character's compatible native replacement parts after the
-   body is selected. A missing region is intentional; Batcomputer does not invent geometry for it.
+1. Open **Base** and pick the look you want.
+2. If a second list opens, pick a playable character for the gameplay.
+3. Choose **Use as base** and wait for it to finish.
 
-The body profile changes only the root `CharacterMesh0` geometry. It does not replace the gameplay
-donor's animation class, collision, movement, equipment, or other runtime machinery. Every
-supported Minifig and Smallfig profile already uses the game's shared `SKEL_LEGOfig` skeleton, so
-there is no separate skeleton step or skeleton selector.
-
-Switching between Minifig and Smallfig can require matching **Takedowns…** and **Dodges…**
-choices in the Ability workshop. These are separate presets. Choose the fighting style first,
-then match both to the body, rebuild, and test takedowns, normal-enemy vaults and brute slides.
-Changing body height alone does not guarantee compatible attacks or animation alignment.
-
-Joker and Harley suits require their current extracted DLC donors. Refresh game assets and
-mappings after a game update before creating or rebuilding those suits.
+Batcomputer picks the right body for you. Only change it, under **Parts → Native body profiles**, if you're copying a character with an
+unusual body. If you do, also match its [takedowns and dodges](abilities.md#body-size-changes-paired-dodges-and-takedowns).
 
 ![Base character browser](../assets/screenshots/base-character-picker.jpg){ .bc-doc-shot loading=lazy }
 
@@ -71,95 +46,62 @@ mappings after a game update before creating or rebuilding those suits.
 
 ## 4. Customize the character
 
-Use the [character 3D workshop](character-workshop.md) to inspect the full assembly, preview
-materials and place imported custom parts.
+Use the buttons on the left:
 
-![Saved character definitions and suits use distinct library labels](../assets/screenshots/character-library.png){ loading=lazy }
+- **Parts:** hair, hats, capes, torsos and accessories.
+- **Materials:** colors and finishes from the game.
+- **Faces:** face prints that fit your character's face.
+- **Textures:** your own images.
+- **Equipment, Gliders, Animations:** borrow these from another character.
 
-Use the left navigation:
-
-- **Parts** — graft compatible hair, hats, capes, torsos, accessories, and other indexed components.
-- **Materials** — copy working game materials and apply them to mesh slots.
-- **Faces** — choose only recipes compatible with the selected face mesh family.
-- **Textures** — import and cook body maps, face details, CT/RAO maps, masks, and UI icons.
-- **Equipment / Gliders / Animations** — apply compatible data from another character, then test it
-  in-game.
-
-The right inspector shows the playable and cutscene component trees and their material slots.
-Right-click a native part and choose **Inspect part in 3D** to see its mesh, attachment recipe, and
-resolved default or component-override materials before applying it.
+Right-click a part and choose **Inspect part in 3D** to see it before you use it. Change one or two things for now.
 
 ![Native part inspector](../assets/screenshots/native-part-inspector.jpg){ .bc-doc-shot loading=lazy }
 
-### Give a glide-only character a regular cape
+### Add a cape to a character that glides without one { #give-a-glide-only-character-a-regular-cape }
 
-Use this order when the gameplay donor has a wingsuit or another glide-only visual, but the finished
-suit should use a normal cape and a matching glide cape:
+Some characters use a wingsuit. To give one a normal cape, **do these in order**:
 
-1. Refresh the native part index from the main menu if the donor parts were extracted recently.
-2. Open **Gliders**, choose **Glider presets**, and filter to one native **Glide cape** donor.
-3. Open that preset and choose **Use preset**. Batcomputer records the donor's complete glide
-   setup, including the authored component, materials, visibility behavior, and body pose.
-4. On a glide-only base with no regular cape, a proven paired glide-cape preset automatically adds
-   its exact matching cosmetic `Cape` for both playable and cutscene roles. Check both parts in the
-   inspector. Do not add a custom OBJ cape or an unrelated donor cape first. If an older attempt
-   already has a conflicting regular cape, remove that selection and apply the complete preset.
-5. Batcomputer keeps the gameplay donor's appearance and normal movement, combat, and equipment,
-   then uses the cape donor's matching animation while gliding.
-6. Run **Check mod**, build, and cold-launch the game. Test standing cape visibility, glide opening,
-   sustained flight, landing, and the character's normal combat/movement set.
+1. Open **Gliders → Glider presets** and find a **Glide cape**.
+2. Open it and choose **Use preset**. The matching regular cape is added for you if the character had none.
+3. Check that both the cape and glider are listed on the right.
+4. Run **Check mod**, then test standing, gliding and landing in the game.
 
-The glide preset must be applied before the regular cape. Do not manually add the glide visual as a
-Torso part; **Use preset** keeps the game's authored setup. If the exact donor pair cannot be
-resolved, Batcomputer blocks the combination rather than building a double-cape or crash-prone suit.
+If you already added another cape, remove it first. Don't add the glider as a Torso part. Capes and gliders that don't match are blocked,
+because they can crash the game.
 
-## 5. Set identity and icons
+## 5. Set the name and icons { #5-set-identity-and-icons }
 
-Open **Native identity** and review:
+Open **Native identity** and check:
 
-- The unique PawnTag.
-- The character family represented by the tag.
-- The DCMD and UIMD identities.
-- Display name and description StringTable entries.
-- Menu, suit, left, and right icon paths.
+- The **PawnTag**. This is the ID the game uses for your suit. It must be different from every other suit.
+- The name and description.
+- The four icons. The suit tile is **256px**; the menu, left and right portraits are **512px**.
 
-The menu, left, and right character portraits use the 512px **Character icon** profile. The suit
-selector tile uses the 256px **Suit selector icon** profile. Importing all four as 256px suit icons
-can make the character-card portraits look wrong even when the suit tile is fine.
+You can make all four icons in the app. See [Icons](materials-textures-faces.md#ui-icons).
 
-Use unique PawnTags and package paths. Duplicate identities are blocked by release validation.
+## 6. Look at it in 3D { #6-inspect-in-3d }
 
-## 6. Inspect in 3D
+Open **3D viewer** and check the body, face, materials and parts. It's a close preview, not exactly how the game looks.
 
-Open **3D viewer** and check the assembled body, face, materials, and attachments. The viewer is a
-close preview, not the game's renderer.
-
-For custom static meshes, transform edits save to the project and **Bake to game** rebuilds the
-generated mesh. Placement controls for normal game parts affect only the preview.
+If you added your own model, choose **Bake to game** after you position it. Otherwise your changes stay in the preview.
 
 ## 7. Check and build
 
-Return to the mod's Home page:
-
-1. Choose **Check mod**.
-2. Resolve every error. Read warnings instead of dismissing them automatically.
-3. Close the game and tools that may hold output files open.
+1. Close the game.
+2. On **Home**, choose **Check mod**.
+3. Fix every error. Read the warnings.
 4. Choose **Build mod**.
 
-A successful build creates the cooked release and installs it for local testing. A failed build
-does not install an older trio in its place.
+Batcomputer builds the mod and installs it on your PC. If the build fails, your last working version stays.
 
-## 8. Cold-launch test
+## 8. Try it in the game { #8-cold-launch-test }
 
-Fully exit and restart the game. Confirm:
+Restart the game completely, then check:
 
-- The suit appears under the intended character.
-- Hovering it shows the correct icon, name, description, and preview.
-- Selecting it swaps to the generated playable.
-- Returning to the frontend and reloading gameplay preserves the selected suit.
-- Materials, textures, equipment, glider, and animations behave as expected.
+- The suit is under the right character, with the right icon and name.
+- You can select it and play.
+- It's still selected after you go back to the menu and return.
+- Textures, equipment, gliding and animations work.
 
-Once this works, continue with [Build, test, and share](build-test-share.md).
-
-If an older suit no longer resolves its base or saved parts, use
-[Update or repair a suit](update-repair-suit.md).
+It works? See [Build, test and share](build-test-share.md) to make a ZIP for other people.

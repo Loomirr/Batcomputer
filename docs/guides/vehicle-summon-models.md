@@ -1,94 +1,71 @@
 # Summon and parked vehicle models
 
-A vehicle can have more than one visible model. Importing the driving body does not automatically create a LEGO assembly animation.
+A car has more than one model. The one you drive is **not** the one that builds itself when you summon it.
 
-| Appearance | Asset used by the current Forever donor |
+| Where you see it | Model |
 | --- | --- |
-| Driving | Skeletal body on the 13-bone driving rig |
-| Vehicle selection model | A separate menu actor that can reuse the driving body |
-| Summoning/dismissing | Skeletal mesh on a separate 42-bone summon rig |
-| Active car parked in the Batcave | An equipped actor with a summon component and its own mesh reference |
+| Driving, and in the vehicle menu | The driving body |
+| Being summoned or sent away | The summon model |
+| Your current car, parked in the Batcave | The summon model |
 
-This covers the active parked car, not every display stand or thumbnail in the game.
+Finish [the driving body](vehicles.md) first. Skip this page if you're happy with the original summon animation.
 
-!!! warning "Experimental assembly importer"
-    Use **Body & setup → Assembly model** for a summon FBX. Finish the [normal driving-model workflow](vehicles.md) first. The assembly import requires the chosen donor's separate summon skeleton; do not put it in the driving-body slot. The build-up animation and parked appearance still need an in-game check.
+!!! warning "Experimental"
+    This needs a second skeleton with its own bones. For the Forever Batmobile there are 42. It may work better for some cars than others.
 
-**Use matching body materials** is on by default and matches slots by their original names, not their order. Turn it off to keep materials assigned in the assembly importer. **Use native assembly** removes the replacement from the vehicle recipe but keeps its imported source files. Custom bone-count build-up rigs are not supported by this importer yet.
+## 1. Make a second copy { #keep-a-second-model-copy }
 
-## Keep a second model copy
+In Blender, copy your finished car into its own collection. Keep the same size, position and material names, so it doesn't jump when the animation ends.
 
-Keep the driving model and its rig unchanged. Duplicate the finished geometry into a separate collection for summon authoring. Both versions should match in their final assembled position, size, UVs and material slots so the transition does not visibly jump.
-
-Preserve separate bricks or logical rigid subassemblies in the source file. A joined mesh can still contain disconnected pieces; that is fine. A fully welded shell is less useful if it must break into convincing individual assemblies. Separating a single continuous panel randomly can create visible cuts.
-
-A useful source-file layout is:
+Keep the bricks as separate pieces, even if they're in one mesh.
 
 ```text
-Reference
-  Native driving mesh + rig
-  Native summon mesh + rig
-Driving
-  Custom driving mesh + driving armature
-Summon
-  Custom rigid pieces + summon armature
+Reference     the game's driving model and summon model
+Driving       your car with the driving skeleton
+Summon        your car with the summon skeleton
 ```
 
-Export one intended mesh/armature pair at a time. Do not export both rigs into the same FBX.
+## 2. Weight it to the summon skeleton { #use-the-summon-rig-not-the-wheel-rig }
 
-## Use the summon rig, not the wheel rig
+1. In Batcomputer, open **Body & setup → Assembly model** and export the summon reference.
+2. Give each whole piece a weight of **1.0 to one bone**. Several pieces can share a bone and will move together.
+3. Keep all of the game's bones, even ones you don't use. Don't rename them.
 
-The Forever summon reference is:
+For the Forever Batmobile:
 
-```text
-/Game/Models/Vehicles/Summon/SK_VEH_Batmobile1995_BatmanForever_Summon
-```
-
-It binds to `SKEL_VEH_Batmobile1995_BatmanForever_Summon`. Its bones are not interchangeable with `Body`, `Wheel_FL` and the other driving bones.
-
-Keep all 42 native bones, their names, hierarchy and rest transforms. Assign each whole piece **weight 1.0 to one summon bone**. Several pieces can share a bone and move as a group; a new bone for every brick is not required or supported by this native-rig experiment.
-
-| Example group | Intended region in the Forever reference |
+| Bone | Pieces |
 | --- | --- |
-| `P05_Wheel_BR_PosY` | Back-right wheel assembly |
-| `P06_Wheel_FR_PosY` | Front-right wheel assembly |
-| `P07_Wheel_BL_NegY` | Back-left wheel assembly |
-| `P08_Wheel_FL_NegY` | Front-left wheel assembly |
-| `P01_Body_AxisNegZ` and other `P##_Body_…` bones | Rigid body groups; compare their geometry in the native reference |
-| `Root` | Keep the hierarchy root; the native reference has no geometry weighted to it |
-
-Do not rename the directional suffixes to adjust the look. The native summon system exposes bone-directed movement and per-part timing. This experiment retains its component, configuration and animation class rather than creating a new Blender animation clip. The final paths and timing still need in-game checks.
+| `P05_Wheel_BR_PosY` | Back-right wheel |
+| `P06_Wheel_FR_PosY` | Front-right wheel |
+| `P07_Wheel_BL_NegY` | Back-left wheel |
+| `P08_Wheel_FL_NegY` | Front-left wheel |
+| `P01_Body_AxisNegZ` and other `P##_Body_…` bones | Body pieces |
+| `Root` | Nothing |
 
 ![Rigid groups on an assembled custom vehicle](../assets/vehicles/summon-groups.png){ .bc-doc-shot loading=lazy }
 
-*Blender illustration: colors identify rigid animation groups, not final materials. This example has 296 source pieces assigned to 32 of the 41 available non-root groups. All 42 bones remain in the exported rig.*
+*Each color is one group that moves together. This car has 296 pieces in 32 groups.*
 
-## Check the grouped copy
+You can't change how the pieces fly in. The game controls that.
 
-Move one group at a time in Blender Pose Mode. Whole pieces should move together without stretching. Check that wheels stay separate from body panels and that moving a canopy group does not pull neighboring geometry. Clear all temporary poses before export.
+**Want a quick test?** Put the whole car on one bone. It won't build up piece by piece, but you can see if it works.
+
+## 3. Check it { #check-the-grouped-copy }
+
+In Pose Mode, move one bone at a time. Whole pieces should move without stretching, and wheels shouldn't pull the body. Clear the pose before you export.
 
 ![Exploded illustration of the grouped vehicle](../assets/vehicles/summon-exploded.png){ .bc-doc-shot loading=lazy }
 
-*Illustrative offsets rendered in Blender. This is not a capture or simulation of the game's summon animation.*
+*A picture from Blender, not the game.*
 
-A one-piece control can assign the entire model to a single non-root summon bone while retaining the full rig. It helps test mesh references and completion without evaluating a detailed build-up. It does not provide individual LEGO assembly behavior.
+## 4. Import and test { #import-build-and-test-the-assembly-model }
 
-Preserve the driving model's final assembled shape and material-slot names while preparing the
-summon copy's weights. A correct Blender preview does not prove the FBX exporter preserved its
-bind transforms; validate the exported mesh against the summon donor.
+1. In **Assembly model**, import the FBX with the scale at **1.0000**. Don't put it in the driving body slot.
+2. Check the materials. **Use matching body materials** copies them from the driving body by name.
+3. Save the vehicle, build the mod and restart the game.
+4. Summon the car, drive it, send it away and look at it in the Batcave.
 
-## Import, build and test the assembly model
+If driving works but summoning doesn't, leave the driving body alone and [report the summon model](../help/reporting-issues.md). **Use native assembly** goes
+back to the original.
 
-1. Finish and save the driving body first.
-2. Open **Body & setup → Assembly model** and export that donor's summon reference.
-3. Prepare the separate weighted model, then import its FBX with scale **1.0000**.
-4. Compare the final assembled shape and assign materials. Review **Use matching body materials** if slot names differ.
-5. Save the vehicle and rebuild its mod. Install the complete release and cold-launch the game.
-6. Test summoning, completion into the driving body, dismissing and the active parked car in the Batcave.
-
-Assembly behavior remains experimental and can vary by donor. If driving works but summon/parked
-appearance is invisible or distorted, report that separately with both donor and mesh names. Do
-not replace the working driving rig to compensate for a failed summon model.
-
-Destruction/debris authoring, new collision rigs and arbitrary display-stand replacements are not
-supplied by this importer. The [vehicle menu icon](vehicles.md#vehicle-menu-icon) is a separate 2D image.
+You can't change wreckage or every display stand. The [menu picture](vehicles.md#vehicle-menu-icon) is a separate image.

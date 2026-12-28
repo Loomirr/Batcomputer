@@ -1,0 +1,61 @@
+{% set src = page.file.src_uri[:-3] %}
+{% set ns = namespace(sec=none, item=none) %}
+{% for s in config.extra.sections %}{% for g in s.groups %}{% for i in g['items'] %}{% if i.p == src and not ns.sec %}{% set ns.sec = s %}{% set ns.item = i %}{% endif %}{% endfor %}{% endfor %}{% if page.meta.section == s.id %}{% set ns.sec = s %}{% endif %}{% endfor %}
+{% set here = ns.sec.id if ns.sec else '' %}
+{% set listing = page.meta.section or src == 'docs' %}
+{% set desc = page.meta.description or (ns.item.d if ns.item) or config.site_description %}
+<!doctype html>
+<html lang="en">
+<head>
+{% include "head.html" %}
+<title>{{ page.title | striptags | e }} · Batcomputer</title>
+<meta name="description" content="{{ desc | e }}">
+<meta property="og:title" content="{{ page.title | striptags | e }} · Batcomputer">
+<meta property="og:description" content="{{ desc | e }}">
+<meta property="og:image" content="{{ config.site_url }}assets/brand/Header3.png">
+<meta property="og:url" content="{{ page.canonical_url }}">
+<link rel="canonical" href="{{ page.canonical_url }}">
+</head>
+<body class="reader{{ ' is-list' if listing }}">
+<a class="skip" href="#paper">Skip to the guide</a>
+<div class="desk">
+  <div class="screen"><div class="glass">
+    <header class="top">
+      <a class="logo" href="{{ nav.homepage.url | url }}"><img src="{{ 'assets/brand/Header3.png' | url }}" alt="Batcomputer home" width="1791" height="314"></a>
+      <details class="menu"><summary>{{ ns.sec.title if ns.sec else 'All guides' }}</summary><div class="menu-in">{% if ns.sec %}{% set sec = ns.sec %}{% include "groups.html" %}{% endif %}<a class="file is-short" href="{{ 'docs/' | url }}"><b>All guides</b></a></div></details>
+      <button class="quiet" type="button" data-sound hidden aria-pressed="true">Sound on</button>
+      <a class="quiet gh" href="{{ config.repo_url }}">GitHub</a>
+    </header>
+    <nav class="files" aria-label="{{ ns.sec.title if ns.sec else 'Guides' }}">
+      {% if ns.sec %}
+      <a class="files-top" href="{{ ('docs/' ~ ns.sec.id ~ '/') | url }}"{% if page.meta.section %} aria-current="page"{% endif %}>{{ ns.sec.title }}</a>
+      {% for g in ns.sec.groups %}<h2>{{ g.title }}</h2>{% for i in g['items'] %}<a href="{{ (i.p ~ '/') | url }}"{% if i.p == src %} aria-current="page"{% endif %}>{{ i.t }}</a>{% endfor %}{% endfor %}
+      {% else %}
+      <a class="files-top" href="{{ 'docs/' | url }}" aria-current="page">All guides</a>
+      {% for s in config.extra.sections %}<a href="{{ ('docs/' ~ s.id ~ '/') | url }}">{{ s.title }}</a>{% endfor %}
+      {% endif %}
+    </nav>
+    <main id="paper" class="paper" tabindex="-1">
+      <article class="text">
+        {{ page.content }}
+        {% if page.meta.section %}<div class="listing">{% set sec = ns.sec %}{% include "groups.html" %}</div>{% endif %}
+        {% if src == 'docs' %}<div class="listing">{% for sec in config.extra.sections %}<h2 id="all-{{ sec.id }}">{{ sec.title }}</h2>{% include "groups.html" %}{% endfor %}</div>{% endif %}
+      </article>
+      {% if not listing %}
+      <nav class="turn" aria-label="Previous and next">
+        {% if page.previous_page %}<a href="{{ page.previous_page.url | url }}"><small>Previous</small>{{ page.previous_page.title | striptags }}</a>{% endif %}
+        {% if page.next_page %}<a class="next" href="{{ page.next_page.url | url }}"><small>Next</small>{{ page.next_page.title | striptags }}</a>{% endif %}
+      </nav>
+      {% endif %}
+      <footer class="fine">{{ config.copyright }} <a href="{{ config.repo_url }}">GitHub</a> <a href="https://loomirr.dev/">Loomirr</a></footer>
+    </main>
+    {% set toc = page.toc | first %}{% set parts = toc.children if toc and toc.level == 1 else page.toc %}
+    {% if parts and not listing %}
+    <aside class="steps" aria-label="On this page"><h2>On this page</h2><nav>{% for i in parts %}<a href="{{ i.url }}">{{ i.title | striptags }}</a>{% endfor %}</nav><button class="quiet copy" type="button" hidden>Copy link</button></aside>
+    {% endif %}
+    <dialog class="find" aria-label="Search">{% include "finder.html" %}<button class="quiet shut" type="button">Close</button></dialog>
+  </div></div>
+  {% include "dock.html" %}
+</div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{# The key strip under every guide. Each key is a crop of one render, up or pressed. #}
+<nav class="dock" aria-label="Sections">
+  {% set keys = [['download','Download'],['set-up','Set up'],['suits','Suits'],['characters','Characters'],['vehicles','Vehicles'],['reference','Reference'],['search','Search'],['help','Help']] %}
+  {% for id, name in keys %}
+  <a class="cap{{ ' is-down' if here == id }}" style="--k:{{ loop.index0 }}" data-key="{{ id }}" href="{% if id in ['download','search'] %}{{ nav.homepage.url | url }}#{{ id }}{% else %}{{ ('docs/' ~ id ~ '/') | url }}{% endif %}"{% if here == id %} aria-current="true"{% endif %}><i></i><span>{{ name }}</span></a>
+  {% endfor %}
+</nav>

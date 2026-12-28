@@ -1,313 +1,202 @@
 # Troubleshooting
 
-Start with **Diagnostics → Copy log**. Keep the relevant lines from the first error through the end
-of the action.
+Find your problem below. If you get an error, open **Diagnostics → Copy log** and look at the **first** error. The ones after it are often caused by it.
 
-## The download asks for .NET, or an update says it is current
+These four steps fix many problems, especially after a game update:
 
-Stable 1.1.0 is offered on both channels. Check the installed version and the selected channel;
-older clients can call the Stable channel current when only a newer beta exists.
-For manual installs use **Batcomputer-update-win-x64.zip**, not an `update-from-…` patch or
-GitHub's source archive. Extract the entire ZIP, including `app/`. The full Windows x64 release
-includes .NET. Copying just the EXE or installing an unrelated global runtime does not repair a
-missing bundled runtime. See [Updates](../guides/app-updates.md).
-
-## Setup keeps reopening: path checks
-
-Batcomputer silently skips setup only when the required paths resolve and the extracted Content has
-a real `Characters` folder. Check:
-
-- Current `.usmap` exists.
-- Game `Content\Paks` folder exists.
-- Extracted Content points at the Content root, not an unrelated parent.
-- The bundled `Tools\retoc-oodle\retoc.exe` is present.
-
-## Extraction fails or indexes are empty
-
-- Ensure roughly 18 GB is free at the extraction destination.
-- Select the game's original `Content\Paks` folder, not `~mods`.
-- Close FModel or other tools reading the same output.
-- Run the full character refresh again after a game update.
-- Confirm the final log reports parsed assets with zero errors before trusting the indexes.
-- Confirm Diagnostics reports a nonzero `Character-supporting gadget assets=` count. Equipment and
-  glider materials are stored under `Content/Models/Gadgets`, outside the main Characters folder.
-- Check the **active extracted Content** path in Setup. An empty `ExtractedPakData` folder from an
-  older portable layout is not used automatically.
-
-## The Registry writer says Win64 is not a valid platform
-
-This UnrealBuildTool error happens before Batcomputer reads or packages the suit. It is not caused
-by the `.usmap`. Reinstalling Batcomputer or choosing another mapping file will not fix it.
-
-1. In Batcomputer Settings, confirm the UE path is the installation root containing
-   `Engine\Build\BatchFiles\Build.bat`.
-2. Confirm the complete release was extracted and that
-   `Tools\BatcomputerRegistryWriter\Prebuilt\Win64` still contains its manifest, DLL, and
-   `UnrealEditor.modules`. Check antivirus Protection History if the DLL is missing.
-3. In Epic Games Launcher, open the UE 5.6 installation menu and choose **Verify**.
-4. If Diagnostics says the selected UE `BuildId` differs from the bundled writer, open **Visual
-   Studio Installer** and choose **Modify** for Visual Studio 2022.
-5. Install **Game development with C++**, **MSVC v143**, and a current **Windows 10 or 11 SDK**.
-6. Restart Batcomputer and prepare the writer again.
-
-If this is a source or custom Unreal build, finish its Windows platform setup before retrying. A
-different UE patch `BuildId` can require Batcomputer to compile its included writer source even
-when another machine can use the bundled prebuilt writer without Visual Studio.
-
-### The part browser is empty or has the wrong characters
-
-Open the main menu and choose **Refresh part index**. The index is tied to the active extracted
-Content folder, so an index built from another dump is intentionally rejected.
-
-If rebuilding still finds no parts, the extraction itself is incomplete. Run **Refresh game
-assets** → **Refresh all character assets** first, then rebuild the index again.
-
-## An older suit no longer loads its base
-
-Use this order:
-
-1. Confirm current mappings and the active extracted Content folder in Setup.
-2. Refresh all character assets.
+1. Check in Settings that your mappings match your game version.
+2. Choose **Refresh game assets → Refresh all character assets**.
 3. Choose **Refresh part index**.
-4. Open the suit and choose **Rebase suit to current dump…** from the main menu.
-5. Open **Base** and choose **Use as base** to re-stage and replay the saved edits.
+4. Try again.
 
-If the rebase preview says a template is missing, stop and extract that character again or select a
-new base manually. See [Update or repair a suit](../guides/update-repair-suit.md).
+## Installing and setup
 
-## The inspector shows no components after a base change
+### It asks for .NET, or says it is up to date when it isn't<span id="the-download-asks-for-net-or-an-update-says-it-is-current"></span>
 
-Do not rebuild the mod yet. Check Diagnostics for the first base-stage or donor error. Refresh the
-current assets and part index, then rebase or select both the visual and gameplay donors again.
+- **It asks for .NET:** you have the wrong ZIP, or it didn't extract fully. Get **Batcomputer-update-win-x64.zip** and extract all of it, including `app/`.
+- **It says you're up to date:** you may be on the Stable channel. See [Stable and beta](../guides/app-updates.md#stable-and-beta-releases).
 
-Batcomputer restores the previous project and generated stage when a replay fails. If Diagnostics lists a
-recovery backup, keep that folder until the suit opens correctly.
+### Setup keeps opening<span id="setup-keeps-reopening-path-checks"></span>
 
-## The 3D viewer is blank
+One of these is missing:
 
-- Install or repair Microsoft Edge WebView2 Runtime.
-- Confirm mappings and the game Paks path are current.
-- Refresh extracted game assets.
-- Try another built-in playable to separate a project problem from a viewer problem.
-- Copy diagnostics, including texture decode or GLB generation lines.
+- Your `.usmap` file.
+- The game's `Content\Paks` folder.
+- An extracted Content folder with `Characters` directly inside it.
+- `Tools\retoc-oodle\retoc.exe` in the Batcomputer folder. If it's gone, extract the full ZIP again.
 
-If the environment renders but a part is missing, check the assembly list's visibility controls
-and use **Show every part**. Reopen the character after updating Batcomputer to regenerate its
-preview. For a custom vehicle, check [oversized-body protection](../reference/settings.md#preview);
-that can intentionally show a donor shell instead of the custom body.
+### Copying the game files fails<span id="extraction-fails-or-indexes-are-empty"></span>
 
-If only imported surfaces look inside-out, compare the native reference and inspect the source
-mesh's face orientation, normals and negative object scale before changing the skeleton. A normal
-map's shading problem is different from bone deformation. Keep the original source and report
-which view first shows the issue.
+- Make sure you have about 18 GB free.
+- Select the game's own `Content\Paks`, not `~mods`.
+- Close FModel and other tools that read the same files.
+- Check that Setup points to the right extracted Content folder.
+- Run the full refresh again after a game update.
 
-The viewer is an approximation. A material can look somewhat different under the game's
-lighting without being broken.
+### "Win64 is not a valid platform" { #the-registry-writer-says-win64-is-not-a-valid-platform }
 
-## A generated material does not appear
+This comes from Unreal Engine, not from your suit or mappings.
 
-- Confirm a suit and mod are active.
-- Reopen the target component and material slot.
-- Check that the donor material parsed and the generated package path was logged.
-- For faces, confirm the template supports the selected face mesh family.
-- Reopen the suit if it was created before generated-material metadata was introduced.
+1. In Settings, make sure the Unreal path is the main 5.6 folder.
+2. Make sure you extracted the full Batcomputer ZIP. Check that your antivirus didn't remove a DLL from it.
+3. In the Epic Games Launcher, open the menu for Unreal 5.6 and choose **Verify**.
+4. If the log mentions a different `BuildId`, open **Visual Studio Installer** and choose **Modify** for Visual Studio 2022. Install **Game development with C++**, **MSVC v143** and a **Windows 10 or 11 SDK**. If it asks, add the **.NET Framework 4.8 SDK** and **targeting pack** too.
+5. Restart Batcomputer and try again.
 
-### Build says a material dependency is missing from the workspace source
+### A window doesn't fit the screen<span id="a-window-does-not-fit-the-display"></span>
 
-If the missing `/Game/Mods/...` package is a texture generated by Batcomputer, confirm that texture
-is still listed on its owning suit and use **Recook** once if its cooked files are incomplete. Open
-the owning suit after moving a workspace so its saved recipe can be found, then build again. The
-current packager reads that recipe's cooked output directly and safely rebases older paths below
-`TextureImports`; recreating the material should not be necessary.
+Resize or maximize it. If buttons are still cut off, try a lower scaling value in Windows display settings.
 
-If the exact package was deleted or renamed, either restore it or edit the material to use the new
-texture package. Batcomputer will not silently substitute a similarly named texture.
+## Suits and parts
 
-### Material apply says a saved part donor cannot be resolved
+### The part list is empty or wrong<span id="the-part-browser-is-empty-or-has-the-wrong-characters"></span>
 
-Material changes replay the suit's saved parts onto a clean base before the new assignment is
-committed. Refresh the part index. If the exact named donor is still missing, remove and reapply
-that part from the current index, then apply the material again. The previous saved project stays
-active when this operation fails.
+Choose **Refresh part index** from the main menu. If it's still empty, the copy of the game files isn't complete:
+run **Refresh all character assets** first, then refresh the part index again.
 
-## A custom mesh stays gray
+### An older suit no longer opens<span id="an-older-suit-no-longer-loads-its-base"></span>
 
-- Apply the material to the custom mesh's own slot, not CharacterMesh0.
-- Reopen the 3D viewer after assigning it.
-- Confirm source textures resolve in diagnostics.
-- Save the transform and choose **Bake to game** before packaging.
+Follow [Update or repair a suit](../guides/update-repair-suit.md).
 
-### A custom mesh returns to its original size or position
+### No parts are shown after changing the base<span id="the-inspector-shows-no-components-after-a-base-change"></span>
 
-Edit the mesh in the current version, save its transform, and choose **Bake to game**. The baked
-recipe is replayed during later part removals and base rebuilds. Keep the project-owned OBJ source;
-if it is missing, Batcomputer cannot rebuild that attachment.
+Don't build yet. Refresh the game files and the part index, then choose the visual base and gameplay donor again.
+Your earlier version is kept if the change fails.
 
-### A multi-material custom mesh crashes the game at startup
+### A quest character sends me back to the picker<span id="a-_quest-visual-returns-to-the-base-picker"></span>
 
-Reopen the mesh in the current build, confirm every named slot has the intended material, and choose
-**Bake to game** again. Then rebuild the mod rather than reusing the older pak. Current builds verify
-the UE 5.6 section, shared-bounds, and area-weighted-sampler layout before packaging; an older
-two-slot cooked mesh can pass container verification while still being unsafe for Unreal to load.
+A `_Quest` character is only a look. Pick it as the visual base, then pick a **playable** character as the gameplay donor.
+If it isn't listed, refresh the game files and part index.
 
-## A UI icon is corrupt or crashes on hover
+### My cape and glider are blocked<span id="a-capeglider-combination-is-blocked"></span>
 
-- Recook it with the current verified native suit-icon profile.
-- Do not reuse an old experimental DXT5/BC7 cooked output.
-- Confirm the staged texture exists and FModel displays it.
-- Validate the package before launching.
+They have to match, or the game can crash.
 
-A texture showing `PF_Unknown`, zero dimensions, missing mips, or nonsensical mip sizes is not safe
-to test in-game.
+1. Apply a **Glide cape** preset first.
+2. Then apply the regular cape from that same character version.
 
-## A suit texture is corrupt unless Texture Quality is Epic
+For a wingsuit or another kind of glider, remove the regular cape. Don't add the glider as a Torso part.
 
-Epic quality can hide a broken lower mip; it does not repair the texture. Rebuild the texture with
-the current cook profile:
+### Hair changes in gameplay but not in cutscenes<span id="hair-changes-in-gameplay-but-not-in-cutscenes"></span>
 
-1. Keep or restore the original source PNG.
-2. Open the texture and confirm its role is correct: color, mask/packed, normal, or UI.
-3. Use **Change cook profile** if this is an older project with no saved profile.
-4. Build again. Batcomputer will recook older output and require one verified file set before it can
-   be staged.
-5. Check the new asset in FModel. A 2K character texture should list every mip from 2048 through 1.
+Apply the hair again, save and rebuild.
 
-Do not tell users to leave Texture Quality on Epic as the workaround. If the current cook still
-changes appearance between quality levels, include the source PNG, texture role, cook profile, and
-Batcomputer diagnostics in the report.
+### Parts are missing after a DLC or mappings update
 
-## An older material still references a missing workspace dependency
+Make sure the DLC is installed, then refresh the game files. The first refresh after that can take longer.
 
-First open **Materials** → **Your materials** and choose **Repair materials**. This is the right
-repair for an older material that still contains abandoned import-table names after its live texture
-parameters were moved into `/Game/Mods/<mod>/Textures`. Reimporting the PNG alone cannot remove an
-unused historical name from the material package.
+## The 3D viewer
 
-The repair follows only the material's live parent and texture parameters, recovers those packages,
-and reapplies the saved assignments on a clean stage. If it says the material itself is gone, restore
-the project's material files or recreate that material; do not copy an unrelated texture to the
-missing path just to make the build check pass.
+### The viewer is blank { #the-3d-viewer-is-blank }
 
-## Metalness or roughness looks wrong
+- Install or repair Microsoft Edge WebView2.
+- Check your mappings and game path, then refresh the game files.
+- Open another character. If that works, the problem is in your project.
 
-Check that the packed texture uses **Native 2K DXT1 MMR**, not a Character texture or the older
-BGRA8 packed-map route. The native MMR layout reads red as metalness and blue as roughness; green is
-unused. This profile is verified in game on Electric at every texture-quality setting. For an older
-saved texture named like `BodyMMR` or `T_Body_ORM`, right-click it and use
-**Change cook profile**. The current build recognizes that suffix, offers the MMR profile, and only
-updates the saved role after a successful recook.
+**Only one part is missing?** Use **Show every part**, then reopen the character. For a vehicle, see
+[Preview settings](../reference/settings.md#preview): very large bodies are replaced by the original car in the preview.
 
-If the channels are correct but the material still looks wrong, confirm that the material's MMR
-parameter points at the newly cooked `/Game/Mods/...` texture rather than the old donor or a base
-game texture.
+**A model looks inside out?** Check its face direction, normals and negative scale in your 3D program.
 
-## The suit does not appear in the menu
+Small differences from the game are normal.
+
+## Textures and materials
+
+### A new material doesn't show up<span id="a-generated-material-does-not-appear"></span>
+
+- Make sure you applied it to the right part and slot.
+- For a face, use a material made for that kind of face.
+- Close the suit and open it again.
+
+### The build says a material is missing something<span id="build-says-a-material-dependency-is-missing-from-the-workspace-source"></span><span id="an-older-material-still-references-a-missing-workspace-dependency"></span>
+
+Open **Materials → Your materials** and choose **Repair materials**.
+
+If it names a texture, open the suit that owns the texture and reimport it. If you deleted the texture, put it back or change the material to use another one.
+
+### A material says a part can't be found<span id="material-apply-says-a-saved-part-donor-cannot-be-resolved"></span>
+
+Every time you apply a material, Batcomputer rebuilds the whole suit, so one broken part can stop it. Refresh the part index.
+If that doesn't help, remove the part it names, add it again and reapply the material.
+
+### A texture breaks unless Texture Quality is Epic<span id="a-suit-texture-is-corrupt-unless-texture-quality-is-epic"></span>
+
+The smaller versions of the texture are broken, and Epic hides it. Don't tell players to use Epic. Instead:
+
+1. Make sure you still have the original PNG.
+2. Check that the texture has the right type: color, mask, normal or icon.
+3. Use **Reimport image**, or **Change cook profile** for an older texture.
+4. Build and test again.
+
+### Metal or shine looks wrong<span id="metalness-or-roughness-looks-wrong"></span>
+
+Use the type **Native 2K DXT1 MMR** for this map. Red is metal, blue is roughness, and green isn't used.
+Older projects may have saved it as a normal color texture: right-click it and choose **Change cook profile**.
+
+### An icon is broken or crashes on hover<span id="a-ui-icon-is-corrupt-or-crashes-on-hover"></span>
+
+Import it again with the matching [icon type](../guides/materials-textures-faces.md#ui-icons). Don't reuse an icon made with an old experimental type.
+
+## Custom models
+
+### My model stays gray<span id="a-custom-mesh-stays-gray"></span>
+
+- Apply the material to the model's **own** slot, not to `CharacterMesh0`.
+- Reopen the 3D viewer.
+- Choose **Bake to game** before you build.
+
+### My model moves or resizes itself<span id="a-custom-mesh-returns-to-its-original-size-or-position"></span>
+
+Set its position, save, and choose **Bake to game**. Batcomputer remembers it from then on.
+
+### A model with several materials crashes the game<span id="a-multi-material-custom-mesh-crashes-the-game-at-startup"></span>
+
+It was probably made with an older version. Open it, check each material and choose **Bake to game** again. Then rebuild the mod.
+
+### An FBX model is tiny, huge or stretched<span id="a-skinned-mesh-is-tiny-huge-or-stretched-in-game"></span>
+
+Export a fresh reference from Batcomputer, run the Blender helper **once**, and keep the import scale at **1.0000**.
+Scaling by 0.01 or 100 doesn't fix it. If only a few pieces stretch, check their weights.
+The [FBX error table](../guides/skeletal-mesh-proof.md#fix-an-import-error) has more.
+
+### "Filename is too long" { #skinned-import-filename-is-too-long }
+
+Your model is fine; a folder name is too long for Unreal. Update Batcomputer and use **Reimport saved FBX**. If it still fails, give the model a shorter name.
+
+### Vehicle bones don't match the reference<span id="vehicle-rig-rotations-do-not-match-the-reference"></span>
+
+Export a fresh reference with the current version and don't rotate its bones. See [Custom vehicles](../guides/vehicles.md).
+
+## In the game
+
+### The suit doesn't show in the menu<span id="the-suit-does-not-appear-in-the-menu"></span>
 
 1. Fully restart the game.
-2. Confirm Loomirr's LOTDK UE4SS and the mod's registry plugin loaded.
-3. Confirm the generated tag INI is under the game's `Config\Tags` folder.
-4. Check the build results for a duplicate PawnTag, suit ID, or DCMD package path.
-5. Confirm the intended character family is encoded in the PawnTag.
-6. Rebuild from current post-update donors.
+2. Make sure Loomirr's LOTDK UE4SS is installed and loads.
+3. Run **Check mod** and look for a duplicate ID or pawn tag.
+4. Check that the suit is set for the character you're looking at.
+5. Refresh the game files, rebuild and install the **whole** mod.
 
-Joker/Harley suits built from the retained `Default` donors can inherit obsolete unlock tags and
-be omitted entirely, even with a valid registry. The updated tool maps those two legacy gates to
-the current native defaults (Joker HTV / Harley BTAS) when reading or saving projects. Rebuild and
-reinstall the full mod, then restart; changing or resetting your save is not required by this fix.
+For older Joker and Harley suits, rebuilding fixes an old unlock tag that hid them. You don't need to reset your save.
 
-## A custom character is missing in Mayhem
+### My character is missing in Mayhem<span id="a-custom-character-is-missing-in-mayhem"></span>
 
-For an independent character missing only in Mayhem, follow
-[the character discovery checklist](../guides/character-modes.md#suits-work-but-my-new-character-is-missing).
-NPC display names can stay unchanged; a colliding pawn-tag family can be edited separately.
+Follow [this checklist](../guides/character-modes.md#suits-work-but-my-new-character-is-missing).
 
-## A skinned mesh is tiny, huge or stretched in-game
+### Access denied while building or installing
 
-Use a fresh native reference from the current build, run its Blender preparation helper once,
-and keep import scale at **1.0000**. Reimport old FBX cooks before rebuilding. Do not use 0.01 or
-100 as a general character-size fix or disable the rig comparison to force an import through.
+Close the game, FModel, UAssetGUI and any other Batcomputer window, then build again. Don't keep your workspace in Program Files.
 
-The full hierarchy should fit the body even if the Root marker at the feet is tiny. If only a few
-pieces stretch, inspect their weights and compare the named donor/rest pose. For more detail, see
-[the skinned-mesh error table](../guides/skeletal-mesh-proof.md#fix-an-import-error).
+### The game crashes
 
-## A `_Quest` visual returns to the base picker
+First find out which mod causes it.
 
-Quest-only characters are visual bases, not gameplay donors. Select the `_Quest` character as the
-visual base, then choose an explicit compatible playable donor when prompted. Refresh the full
-character assets and part index if the `_Quest` Blueprint is not listed.
+1. Close the game and back up your saves.
+2. Take out the mod you added last. Remove **all** of its [files](../reference/workspace.md#game-install-layout), not only the pak.<span id="old-test-mods"></span>
+3. Start the game. If it works, add your changes back one at a time.
 
-## A cape/glider combination is blocked
+Never remove `LOTDKExpandedCoreRegistry`; it isn't part of your mod. Also make sure you don't have two versions of the same mod installed.
 
-- Apply a supported native **Glide cape** preset first.
-- Apply the regular `Cape` from that exact same character variant second.
-- Do not add the glide visual manually as a Torso part.
-- For a wingsuit or unrelated character glider, remove the regular `Cape`.
-
-Batcomputer blocks mismatched controllers because they can leave both visuals active, use the wrong
-glide pose, or crash the game.
-
-## Hair changes in gameplay but not in cutscenes
-
-Some shared static hair pieces only have a playable donor in the part index. Current builds reuse
-that exact mesh and material for the cutscene target too. For an older project that saved only the
-playable assignment, apply the hair again, save and rebuild. This fallback is limited to static
-head parts; it does not bypass cape/glider compatibility checks.
-
-## Parts are missing after a DLC or mappings update
-
-Use **Refresh game assets** with the DLC installed and current mappings. The parts catalog includes
-the Villain Mode character folders and extracted attachment meshes. Updating or switching the
-`.usmap` now invalidates the old parts index automatically; its first rebuild may take longer.
-If a part is still absent, include its exact asset name in the report. Talia's BatSuit helmet,
-HoodSmall, HoodFringe and HoodFurlined have been checked against the current extraction.
-
-## Vehicle rig rotations do not match the reference
-
-Export a fresh native GLB with the current build. Older exports could reflect bone rotations
-incorrectly even when the visible mesh looked right. Keep the fresh donor's rest pose unchanged.
-If the cooked FBX still fails validation, include `rig-comparison.json` from its import logs with
-the report. See the [vehicle setup guide](../guides/vehicles.md).
-
-## A window does not fit the display
-
-Resize or maximize the window. Batcomputer's windows and dialogs now adapt to a usable single
-monitor. If controls are still clipped, record the monitor resolution and Windows scaling
-percentage, try a lower scaling value, and include both values with a screenshot in the report.
-
-## Skinned import: filename is too long
-
-If `import.log` reports success but `cook.log` contains `Couldn't save package, filename is too long`, the failure is in Unreal's cook output path, not evidence of a broken FBX rig. Follow-up DeformerGraph missing-package errors can come from that failed save.
-
-Batcomputer cooks in a short, isolated Windows temporary folder and copies the logs and validated mesh back to the project. Reimport the saved FBX after updating. The error dialog now shows the cook error rather than the first startup messages. Failed temporary workspaces are retained; their path is recorded in `cook-workspace.txt` beside the import logs. If even the short folder is rejected, shorten the mesh/package name or use a shorter Windows TEMP path.
-
-## Access denied while building or installing
-
-Close the game, FModel, UAssetGUI, Explorer preview panes, and any previous Batcomputer instance that
-may hold output files open. Then rebuild. Do not keep your Batcomputer workspace under `Program Files`.
-
-## The game crashes
-
-### Old test mods
-
-With the game closed, back up saves and move only the obsolete mod's files outside the game:
-its exact pak/ucas/utoc trio, `LOTDKExpanded/Mods/<ModId>` manifest folder,
-`RegistryPlugins/<ModId>Registry` folder and `Config/Tags/<ModId>Tags.ini`.
-Do not remove shared `LOTDKExpandedCoreRegistry`, framework DLLs or other mods. Keep the backup
-until a cold launch and existing save work. A leftover registry/manifest can reference absent assets.
-
-### Gather a focused report
-
-Restore the last known-good release, then test one change at a time. Collect:
-
-- Batcomputer diagnostics.
-- Relevant Loomirr's LOTDK UE4SS log lines.
-- Exact action that triggered the crash.
-- Whether a clean cold launch crashes before opening the suit menu.
-
-Do not repeatedly test a texture or cooked asset that already fails extractor validation.
-
-Also remove or move aside the last test mod before testing its replacement. Keeping two builds with
-the same identities in `~mods` can make it look like the new build is still broken.
+If you [report the crash](reporting-issues.md), include what you did just before it, the Batcomputer log and the UE4SS log.<span id="gather-a-focused-report"></span>
 
 Still stuck? [Report a problem](reporting-issues.md).

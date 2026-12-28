@@ -1,64 +1,57 @@
 # Character 3D workshop
 
-Open **View in 3D** for a saved suit or native character. The workshop combines a searchable
-assembly list, camera controls and a part inspector. Drag to orbit, right-drag to pan and scroll
-to zoom. Use the front/back/side/top views or **Fit** to inspect the whole assembly.
+Choose **View in 3D** on a suit or character to see it from every side, check its materials and position your own parts.
 
-**My library** contains both saved character definitions and suits. Bordered rows are labeled
-**CHARACTER** or **SUIT** with their ID so identically named projects remain distinguishable.
-Search by name or ID; the count shows characters and suits separately.
+- **Drag** to turn, **right-drag** to move, **scroll** to zoom.
+- **Fit** and the front, back, side and top buttons move the camera.
+- **My library** lists your characters and suits.
 
 ![Character and suit labels in the saved library](../assets/screenshots/character-library.png){ loading=lazy }
 
 ![Character workshop with a separately displayed glider](../assets/screenshots/character-workshop.png){ .bc-doc-shot loading=lazy }
 
-## Inspect the complete assembly
+## Look at the parts { #inspect-the-complete-assembly }
 
-Select a part in the viewport or assembly list. **Focus** frames it; **Isolate**, **Hide part**
-and **Show every part** affect the preview only, not the mod. Gliders are displayed beside the
-character so their shape and materials remain visible. Some game-hidden helper meshes are listed
-but hidden initially.
+Click a part, or pick it in the list.
 
-Native attachments use their game attachment transforms. There is no manual alignment control
-for moving base-game parts. A glider's separate display position is not its in-game attachment.
+- **Focus** (or **F**) zooms in on it.
+- **Isolate** hides everything else.
+- **Hide part** and **Show every part** do what they say.
 
-## Materials, UVs and lighting
+These only change the view, not your mod. The glider stands next to the character so you can see it. You can't move the game's own parts.
 
-Use **Surfaces** to inspect a part's materials and change its preview UV set. **Face** exposes
-the supported face-layer inspection controls. Preview UV changes do not rewrite the cooked mesh.
+## Check materials and light { #materials-uvs-and-lighting }
 
-**Scene** provides lighting, exposure, floor grid and base-game Red Brick previews. These are
-inspection tools, not new Red Brick mods. Compatible material families receive the preview;
-unsupported shaders cannot be assumed to react in-game. Native detail/LEGO normal maps are used
-where the viewer can resolve their material inputs; the renderer is an approximation of Unreal.
+- **Surfaces** shows the materials on a part.
+- **Face** shows the layers of the face.
+- **Scene** changes the light, brightness and floor, and previews Red Brick colors.
+
+This is close to the game, but not exact. None of it changes your mod.
 
 ## Position imported custom parts
 
-Select an editable custom static-mesh part and open **Placement**. Click the viewport before
-using **W** (move), **R** (rotate) or **E** (scale). Shortcuts do not intercept typing in fields.
-Use the gizmo or numeric values, snapping and undo/redo to adjust placement.
+You can move parts you imported from an OBJ file.
 
-Placement changes are drafts until **Bake to game** succeeds. Then rebuild the mod and test in-game.
-Native parts and rigged body bones are not movable through this custom static-part editor.
+1. Select the part and open **Placement**.
+2. Click the 3D view, then use **W** to move, **R** to rotate or **E** to resize. You can also type numbers.
+3. Turn on snapping for exact steps. Use **Ctrl+Z** and **Ctrl+Y** to undo and redo.
+4. Choose **Bake to game**.
+5. Rebuild the mod and test it.
+
+Your position is saved as a draft while you work. It isn't in the game until you bake and rebuild.
+
+**Ghost surrounding parts** helps you see the fit. **Reset to loaded** goes back to where the part was when you opened the window.
 
 ## Export a GLB
 
-For animation authoring, open **Create** in this viewer and follow [Character animations](animations.md).
-For the four native portrait/tile slots, open **Icon studio** and follow the
-[icon generation and JSON template workflow](materials-textures-faces.md#ui-icons).
+**Export GLB…** saves the character as you see it, for use in Blender. It's good for renders and checking size. You can't import it back as a game
+model.
 
-For an imported part that looks missing or incorrectly shaded, use the
-[viewer troubleshooting checks](../help/troubleshooting.md#the-3d-viewer-is-blank) before changing
-its rig or replacing its material. Preview visibility controls do not remove parts from a mod.
+Other things you may be looking for:
 
-Choose **Export GLB…** to export the assembled preview for inspection in Blender. The exporter
-includes its supported textures/materials and mesh UVs. Check appearance in Blender's Material
-Preview; the exported result is not a full Unreal shader graph or a ready-to-import replacement
-FBX. Preserve the original donor rig/rest pose when authoring a new game mesh.
+- To replace a body or part, use the [FBX workflow](skeletal-mesh-proof.md). It has its own export.
+- To make a pose or movement, open **Create** and see [Character animations](animations.md).
+- To make icons, open **Icon studio** and see [Icons](materials-textures-faces.md#ui-icons).
+- To give your project to someone else, use [Export editable copy](import-export.md#export-an-editable-copy).
 
-For a weighted FBX replacement, export the **native reference + rig** from the
-[skinned-mesh workshop](skeletal-mesh-proof.md), then follow the
-[Blender preparation guide](blender-rig-preparation.md). That is a different export from this assembly GLB.
-
-For sharing an editable Batcomputer project, use [Export editable copy](build-test-share.md#share-an-editable-project)
-instead. A GLB is not a substitute for the saved mod recipes and import caches.
+Does a part look wrong? See [The viewer is blank](../help/troubleshooting.md#the-3d-viewer-is-blank).

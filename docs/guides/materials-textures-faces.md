@@ -1,439 +1,169 @@
 # Materials, textures, and faces
 
-Batcomputer starts with **working game materials**. It copies a cooked material instance whose
-parent and parameters already work in-game, then changes the supported values. This avoids guessing
-at a cooked material layout.
+- A **texture** is an image.
+- A **material** decides how a surface looks: its color, shine and textures.
+- A **face** is made of materials that can move.
 
-## Importing textures
+You always start from a material the game already has, and change it.
 
-In **Textures**, use **Import texture** for one PNG or **Batch import** for several.
-Both are available in the toolbar and as Toybox action tiles.
+## Import a texture { #importing-textures }
 
-Regular import keeps the original texture settings menu for naming the texture
-and choosing its type and cook profile. After confirming, cooking progress appears
-under **Your Character**, and you can immediately open another single or batch import.
-Batch import opens a settings-only window with a preview card, image dimensions,
-editable name, type and profile for each file. You can add more PNGs or drop them
-into that window before submitting. To give several files the same settings,
-click the source card, check the destination cards, then choose **Apply active
-settings to selected**. The outlined active card supplies the type and profile;
-individual names stay unchanged.
+1. Open **Textures** and choose **Import texture**, or **Batch import** for several.
+2. Name it and check its type. Batcomputer guesses the type from the file name, so make sure it's right.
+3. Choose **Import**. You can keep working while it runs.
+4. Use it in a material.
 
-Review the output size and format in each profile. Types are suggested from names
-and can be changed. Experimental profiles require enabling the option for that
-batch. Press **Import** to close the setup window and send the files to the same
-queue under **Your Character**. You can keep adding files while it runs. Completed
-textures are saved into the selected suit; a failed file retains its error details
-and does not stop later files. Hover a queue row for its profile/error details;
-double-click a completed row to copy its package path. **Retry** requeues failures.
+If one fails, hover over it to see why and choose **Retry**. Finish your imports before you close the app.
 
-Progress shows the current file, mip level and package-writing stage. Imports run
-one at a time to limit memory use. **Stop** waits for the current encoder operation,
-leaves remaining files queued, and preserves completed imports. **Continue** restarts
-the interrupted file and processes the rest. **Clear** removes finished rows from
-the queue display, not saved textures. Pending jobs are session-only; finish them
-before closing the app. Switching suits/workspaces during a cook prevents it from
-being attached to a different project.
+### Which type do I choose? { #textures }
 
-## Materials
+| Your image is | Type | File name often ends in |
+| --- | --- | --- |
+| A normal color picture for the body or clothes | Character texture | `_BC` |
+| A bump map | Normal map | `_NRM`, `_DNRM` |
+| Metal and shine | Roughness/spec mask, set to **Native 2K DXT1 MMR** | `_MMR` |
+| Areas to recolor | Color mask | `_ColorMask` |
+| Fine surface detail | CT map | `_CT`, `_CTUV` |
+| Roughness and shadow | RAO map | `_RAO` |
+| Part of a face | Face detail, or Face detail normal | |
+| An icon | One of the [icon types](#ui-icons) | |
 
-1. Select the target component and material slot.
-2. Open **Materials** and choose a compatible game material or a tested template.
-3. Read the donor parameters.
-4. Override only the textures or colors you intend to change.
-5. Generate the material and apply it to the slot.
+If your image has see-through parts, choose **BGRA8**, **DXT5** or **BC7**. **DXT1** turns them solid.
 
-Materials created by the tool are available across the current workspace. Use **Your materials**
-for the current suit's set, or **All tool materials** to find and import one made for another suit.
-Batcomputer keeps the cooked package and metadata together and prevents a rename or deletion that
-would break another saved suit.
+### Metal and shine (MMR) { #mmr-packed-maps }
 
-Right-click your own material and choose **Use as base** to create a separate editable variant;
-face materials have the corresponding custom-face action. Choose a new output name. Batcomputer
-refuses to overwrite the original or an existing variant. Editing the original in place still
-affects every surface that uses it.
+This image uses its colors as numbers:
 
-Base-game material searches combine the bundled fallback catalog with every `MI_*.uasset` found
-under the active extracted **Content** folder. This includes shared instances under
-`Characters/Materials`, attachment materials, and equipment/glider materials. After changing the
-active extraction manually, use the refresh button beside the Toybox search box to rescan it.
+- **Red** is metal. Use 0 for plastic and 255 for real metal.
+- **Green** isn't used.
+- **Blue** is roughness. About 64 to 89 looks like LEGO plastic. Lower is shinier.
 
-If a tool material uses a texture generated by Batcomputer, the packager follows that reference to
-the owning suit's saved cooked texture output. After **Recook**, build again normally; you should not
-need to recreate the texture or material just to make the shared library notice the new files.
-
-If an older suit reports a missing workspace material dependency, open **Your materials** and choose
-**Repair materials**. Batcomputer recovers the existing material and the texture packages it really
-references, then reapplies the suit's saved material assignments on a clean stage. The repair keeps
-the material's current parameters; if both the material file and its workspace copy are gone, it
-stops instead of trying to invent the lost values.
-
-![Shared tool-material library](../assets/screenshots/all-tool-materials.jpg){ .bc-doc-shot loading=lazy }
-
-A blank override inherits the donor value. **Set None** writes an intentional null/disabled value
-where the template supports it; it is different from leaving the override blank.
-
-In Material Forge, **Surface / UV…** reads supported inherited global scalar controls from the actual
-native parent. This can expose fabric/detail strength and tiling controls not authored on the
-selected child instance. **Reduce cape fuzz** sets exposed `Fuzz Strength`, `Fluffball Strength`
-and `Hair Card Intensity` overrides to zero without changing opacity, textures or UV scale.
-Generate, assign, save and rebuild to use these changes; check the result in-game. The cloth
-preview remains an approximation of the native shader, not a guarantee of identical fibers.
-
-A UV-channel selector appears only when the base shader exposes a real scalar selector. Otherwise
-UV routing is fixed in its compiled shader (the native EoM cape uses UV0). Texture tiling is not a
-UV-channel selector. **Part UV set · preview only** in the 3D viewer is diagnostic and does not
-change in-game material routing. For a fixed-UV shader, author the mesh's required UV set or use
-a compatible shader; editing texture-streaming metadata alone does not change its coordinates.
-
-While copying or editing a material, right-click one of its texture parameter rows and choose
-**Extract texture…** to save the referenced cooked texture as a PNG. Right-clicking the override
-column extracts the override first and also keeps the inherited donor texture available as a
-separate action. The export preserves the decoded RGBA channels and does not change the material.
-
-![Material template browser](../assets/screenshots/material-template-picker.jpg){ .bc-doc-shot loading=lazy }
-
-## Material families
-
-Use templates as compatibility rules, not just visual presets:
-
-- Character body materials.
-- Fixed-color and recolorable accessories.
-- Metallic plastic and cloth/cape materials.
-- Standard `SK_LEGOface` materials.
-- Special face rigs such as SuperheroFace.
-
-Batcomputer warns when a selected template targets another mesh family. Do not force a standard
-LEGOface recipe onto SuperheroFace, or the reverse, simply because both assets are faces.
-
-### Set dummy, Set None, or inherit
-
-Select a texture row in Material Forge and press **Set dummy** to assign a compatible, built-in
-game placeholder. No PNG import/cook is needed. This changes only that row's private override;
-generate the material, save the project and rebuild to apply it.
-
-- **Blank override:** inherit the base material's texture.
-- **Set None:** write an explicit null texture reference. This is not a neutral data map.
-- **Set dummy:** keep a real, correctly packed game texture reference with constant data.
-
-For supported EoM inputs, CT uses `T_Dummy_CTUV`, RAO uses `T_Dummy_RAO`, NRM/DNRM use
-`T_Dummy_Norm`, and MMR uses `T_Dummy_MMR`. Base colour uses white; colour-ID maps use black;
-emissive uses black. Removing a donor-shaped normal does not remove geometric normals or the
-other micro/decal layers. Dummy RAO/MMR still have constant roughness, not zero roughness.
-
-Unknown shader families and mask/ORM layouts are not guessed. LEGOface normal inputs use
-`T_Dummy_NML`; use the **Face helpers** for eye/lash/brow/mouth visibility. Replacing a shared
-lash artwork atlas with a blank texture can affect its eye data too. This button does not
-compile new face zones or change switches, scalars, transparency modes or material parents.
-
-## Faces
-
-Replacing a standard face should preserve the native animated component instead of deleting it
-and adding a static-looking replacement. Rebuild older projects after updating Batcomputer and
-test a voiced cutscene that uses the selected suit. Fixed-costume story scenes do not validate
-the replacement; incompatible face rigs still require compatible materials.
-
-For preview UV controls, face layers and exported materials, see the
-[character workshop](character-workshop.md).
-
-The face mesh and material topology must agree. Face helpers group hard-to-read parameters into
-eyes, brows, lids, lashes, mouth/lower-face, and related regions.
-
-There are several related layers, and they are not interchangeable:
-
-- A character's **TPAGE/body print** can supply the neutral head artwork. It is not automatically
-  the animated face material.
-- The standard **`SK_LEGOface` animated shell** is a separate mesh/material system whose cooked
-  zone switches decide which brows, eyes, mouth, and inner-mouth layers exist.
-- Animated eye and mouth BC sheets use **alpha as the visible-print stencil**. Preserve all RGBA
-  channels; an opaque or black-filled alpha channel changes what the face can draw.
-- Standard, Superhero, Joker89, Mr. Freeze, and FaceTex are distinct **rig/UV families**. A material
-  from one family is not made compatible by giving it the same texture names.
-
-For a standard animated mouth, start from **Animated mouth + left-eye donor**. Its shipped
-`FACE_BeachDummy` material explicitly enables EyeL, EyeR, Mouth, and MouthInside and directly
-exposes **Eye L BC** plus **Mouth BC**. **Eye R BC is inherited**, so changing Eye L BC alone is not
-a verified way to replace both eyes. Batcomputer keeps the donor's cooked zone switches; it does
-not inject inherited parameters or compile new zones.
-
-For separate control of both eyes, choose **Editable two-eye face**. Its `FACE_BurglarBaby` donor
-directly binds **Eye L BC** and **Eye R BC** and has both eye zones enabled. Replace both rows, even
-when they point to the same custom sheet. **Mouth BC remains inherited** in this donor and cannot be
-customized from it. No shipped standard-face donor was found that directly authors both eye BC
-parameters and Mouth BC together, so Batcomputer does not pretend these two safe templates are one.
-
-**Bruce face print layers** remains useful for Bruce's brow and under-print artwork, but it is not a
-complete editable eye/mouth base.
-
-For a Batman cowl that should use the Joker '89 lower-face print without visible eyes:
-
-1. Keep the standard Batman `SK_LEGOface` mesh.
-2. Start from the **Joker '89 lower-face print — no eyes** template.
-3. Replace only the lower-face BC and normal textures with the Joker '89 donor textures.
-4. Keep the Batman no-eyes values for eye regions.
-5. Generate a new material and apply it to the Face slot.
-
-The Joker '89 face mesh itself is a different target and is not a safe substitute for the standard
-Batman face in this recipe.
-
-![Face-aware material editor helpers](../assets/screenshots/face-helper-material-editor.jpg){ .bc-doc-shot loading=lazy }
-
-Open the assembled suit in the **3D viewer** to inspect what the face material resolved to. Every
-used face region appears in the viewer's **Material editor** with its feature and zone name. The
-details list the exact Base, Normal, MMR, Emissive, Eye-spec, Teeth, and Tongue textures used by
-that region. **Solo layer** hides the other used face regions so the selected print can be found on
-the model; **Restore face** returns every region to its authored visibility. These are viewer-only
-controls and never rewrite the generated material.
-
-## Textures
-
-Batcomputer records a cook profile with new texture entries. Select a profile that matches the use:
-
-- Character/body color map.
-- Face detail or Face detail normal.
-- CT or RAO surface map.
-- Color mask.
-- Normal or packed material map.
-- 512px character portrait or 256px suit-selector icon.
-
-Do not assume all images are color masks. The texture kind controls how the result is validated and
-how materials consume it.
-
-The import window makes a first guess from the PNG name. Common game-style endings map as follows:
-
-- `_BC` → **Character texture**.
-- `_MMR` → **Roughness/spec mask**.
-- `_NRM` or `_DNRM` → **Normal map**.
-- `_ColorMask` or `_ColourMask` → **Color mask**.
-- `_CT` or `_CTUV` → **CT map**.
-- `_RAO` → **RAO map**.
-
-This is only a shortcut. Check the selected use before importing, especially when a filename contains
-the word `mask` but is not an MMR or colour mask.
-
-World-texture cook profiles write the full mip chain, including the small inline mips Unreal can select
-when texture quality is lowered or the streaming pool is busy. A 2K character texture should carry
-all twelve levels from 2048 through 1 pixel. **Epic** texture quality is not a fix for a broken cook;
-it can simply keep one of the good larger mips resident and hide a bad lower level.
-
-Use the normal-map profile for normals and the matching color, mask, or packed-map profile for the
-other roles. Batcomputer uses filtered mip generation, preserves transparent UI edges, and
-renormalizes filtered BC5 normals before compression.
-
-For profiles that store RGBA colour, Batcomputer keeps straight-alpha colour data through resize,
-mip generation, and compression. RGB underneath a transparent or partly transparent pixel is not
-replaced with black. This matters for character materials that use alpha to choose between plastic
-and printed surface response as well as for soft UI edges. DXT1 remains opaque and BC5 stores only
-its red/green normal channels; use BGRA8, DXT5, or BC7 when the destination needs alpha.
-
-Textures cooked by an older build keep their old payload until they are cooked again. Use
-**Reimport all** for a suit, or **Change cook profile** on one texture, to rebuild it with the
-current alpha-safe cooker.
-
-Right-click one generated texture and choose **Reimport image** after editing its saved source
-image. Batcomputer rereads that exact file, recooks every mip in place with the texture's saved
-profile, and verifies the source-image hash against the new cook report. Choose **Replace image…**
-to pick a different PNG, BMP, or JPEG instead. The replacement is copied into the suit workspace;
-the texture's package/object path, material references, texture use, and native cook profile stay
-unchanged. Both actions back up the existing cooked package. **Replace image…** also retains the
-old source image, so it can roll the complete source/package pair back if cooking or saving fails.
-Recoverable backups keep immutable cook-report evidence and a private copy of the donor template
-recipe and sidecars when they are available, so a later template refresh cannot silently change
-what the backup means. Legacy UIMD backups can still validate their copied source/package evidence
-when their retired live template is already unavailable.
-When you deliberately edit the saved source image in place, the old source bytes are no longer
-available: if **Reimport image** finishes a verified cook but the later project-metadata save fails,
-Batcomputer keeps that verified new cook instead of restoring an old package that no longer matches
-the edited image, and tells you to retry after clearing the save problem. If that recook itself
-fails and the old matching source bytes are unavailable, Batcomputer leaves the texture explicitly
-pending for another reimport; it never publishes the package-only snapshot as a recovered texture.
-
-Choose **Reimport all** at the start of the Textures list to recook every saved source PNG for the
-current suit. Each texture keeps its own saved profile. Batcomputer checks every recipe first,
-snapshots the existing cooked packages, and handles each rollback according to its source bytes if
-one cook fails: coherent source/package snapshots are restored, verified new cooks are retained,
-and edited-source textures without either are left pending rather than paired with a stale package.
-
-### Face detail textures
-
-Use **Face detail** for colour artwork that belongs to the face material rather than the body:
-
-- **Native 256×128 BC7 facial detail** for compact brows, face-print strips, and similar non-square
-  maps.
-- **Native 512px BC7 animated face art** for the standard LEGOface eye and mouth alpha-stencil
-  sheets. This is a linear profile; keep the source RGBA channels intact.
-- **Native 2K BC7 full face detail** for full-face prints, wraps, masks, and decals.
-
-Use **Face detail normal** for the matching normal-map families:
-
-- **Native 128px BC5 facial normal** for small eye, brow, and facial-normal details.
-- **Native 512px BC5 face normal** for larger full-face normal detail.
-
-Pick the profile that matches the native map you are replacing. Upscaling a compact donor to the
-larger profile does not add detail and can change how the material samples it.
+Never import it as a normal color picture. If you did, right-click it and choose **Change cook profile**.
 
 ### CT and RAO maps
 
-CT and RAO are their own texture uses, not generic colour textures. Use **Native 512px DXT1 CT** for
-the game's compact character, hair, and attachment surface-detail maps. Use **Native 1K DXT1 RAO**
-for roughness/ambient-occlusion surface maps. Both profiles keep the native linear sampling layout.
+These are small detail maps. Use **Native 512px DXT1 CT** and **Native 1K DXT1 RAO**. If you don't have your own, leave the original in place.
 
-### MMR packed maps
+### Change a texture later { #existing-legacy-textures }
 
-Use **Native 2K DXT1 MMR** for the game's metalness/roughness packed maps. This profile keeps the
-native linear sampling metadata and all twelve mips from 2048 through 1 pixel. Its channels are:
+Right-click it and choose:
 
-- Red: metalness.
-- Green: unused.
-- Blue: roughness.
+- **Reimport image** after editing the same file.
+- **Replace image…** to use a different file.
+- **Change cook profile** if you picked the wrong type.
 
-This is Batcomputer's proven native MMR template. It is verified in game on Electric at every
-texture-quality setting.
+**Reimport all**, at the top of the list, updates every texture in the suit. The old version is backed up first. Always keep your original PNGs.
 
-For ordinary LEGO plastic, keep red at `0`. A useful starting range for blue roughness is about
-`64–89` (`0.25–0.35`); darker values reflect the environment more sharply. Use red `255` only on
-regions that should behave like real metal. Batcomputer shows a source-map summary when you assign
-an MMR and warns about mostly-metal maps, an ORM-style green channel, or large mirror-glossy areas.
-The green warning appears only for templates whose shipped donor convention leaves that channel
-unused. Some specialized game materials deliberately store another mask in green.
+## Make a material { #materials }
 
-Do not cook an MMR as a Character texture. Older projects may have saved an MMR that way because
-names such as `CowlMMR` were not recognized. Right-click that texture, choose **Change cook
-profile**, and select **Native 2K DXT1 MMR**. Batcomputer backs up the prior cook and changes the
-saved texture role only after the native MMR recook succeeds.
+1. Select the part, then the material slot.
+2. Open **Materials** and pick a game material that's close to what you want.
+3. Change only the colors or textures you need.
+4. Generate it and apply it to the slot.
 
-### Native LEGO surface detail
+**Your materials** are for this suit. **All tool materials** shows everything you've made. To make another version, right-click one and choose
+**Use as base**. Editing a material changes it everywhere it's used.
 
-Generated materials remain children of the copied game material's native parent. That preserves
-the parent's compiled micro-noise, micro-scratch, and plastic-response setup; Batcomputer does not
-flatten those features into the new material. Do not bake the game's tiled micro-noise into a new
-normal map unless you are deliberately replacing that shader behavior, or the detail can appear
-twice and shimmer at a distance.
+You can't rename or delete a material while a suit is using it. If a material is missing something, choose **Repair materials**.
 
-`DNRM` and `NRM` are not always interchangeable. Keep the donor value blank/inherited when you do
-not have a replacement for that layer. Assigning the same custom normal to both can double the
-surface response, and **Set None** removes the donor map instead of inheriting it.
+![Shared tool-material library](../assets/screenshots/all-tool-materials.jpg){ .bc-doc-shot loading=lazy }
 
-For a textured custom cowl, start with **Textured cowl / custom mesh (paired)**. It uses matched
-gameplay and cutscene donors with native micro-detail but without the Mask of Tengu material's
-metallic switch and unusually strong negative decal-roughness value.
+### Choose one that fits { #material-families }
 
-### UI icons
+Materials are made for a kind of part: bodies, accessories, metal, cloth or faces. Batcomputer warns you if one doesn't fit. Faces are the strictest: a
+standard LEGO face and a Superhero face can't share materials.
 
-Equipment icons use separate **Equipment color icon (BCA)** and **Equipment SDF icon (white + green PNG)**
-imports. BCA preserves the painted image, including any outline. For SDF, use a white silhouette on
-transparency with optional pure-green (`#00FF00`) accent areas; the material adds the outline. The converter keeps the whole silhouette in red
-and generates the accent field in green. No painted green means no accent. Match each cook to the
-workshop's suggested type; BCA is only needed when the equipment actually has a BCA input.
-Use a 256×256 transparent canvas with roughly 32px margins; SDF output is 64×64. In the equipment
-workshop, **Set up HUD icon material…** assigns the SDF and a private native-shader material to all
-HUD modes together. Its compact appearance editor offers fill and outline colours, opacity, width, glow, grain and sharpness.
-BCA stays separate where the equipment has a BCA slot. Check padding, glow and upgraded HUD states in-game. See
-[Equipment icons](equipment-workshop.md#equipment-icons) for the steps and current limitations.
+![Material template browser](../assets/screenshots/material-template-picker.jpg){ .bc-doc-shot loading=lazy }
 
-The four UIMD icon fields do not all use the same size:
+### Leave it blank, Set None or Set dummy? { #set-dummy-set-none-or-inherit }
 
-- **Menu**, **Left-facing**, and **Right-facing** use **Character icon** and the verified native
-  **512px BC7 character icon** profile.
-- **Suit** uses **Suit selector icon** and the verified native **256px BC7 suit selector icon**
-  profile.
+| Choice | What happens |
+| --- | --- |
+| Leave it blank | Keeps the original texture |
+| **Set dummy** | Swaps it for a plain one. Use this to remove an old detail. |
+| **Set None** | Removes it completely. This can look wrong. |
 
-To make a starting image from the assembled character, open its **3D viewer → Icon studio**.
-Choose **Suit tile** for the torso image or one of the three portrait layouts, adjust framing,
-and **Create selected PNG…**. The studio enlarges the tile to fill its preview; use **Actual pixels** to check
-the native 256px sharpness. Enlarging it in another image viewer will also make those pixels look soft. The export
-renders above the target size and downsamples for cleaner edges, but the native suit-selector
-texture is still 256px. Import the saved PNG in **Textures** with the matching icon type and
-assign it through **Set icons**, or use the studio's **Create and assign** actions described below.
-Exporting a PNG alone does not change the project or replace an installed icon. Materials and
-lighting are a preview approximation, so check the
-result in-game before release.
+### More options
 
-For a saved suit, **Test suit icon cook** in Icon studio sends the current **Suit tile** render
-through the verified native 256px BC7 cooker and writes the PNG and cooked texture to a separate
-`Runtime/IconTests` folder. The result appears in the studio and log. This is a dry run: it does
-not add a texture to the suit, change any of its four icon paths, package a mod, or touch the game.
-When you are ready to keep a render, choose **Create and assign selected icon**. This works for
-any selected layout. **Create and assign all character icons** renders Menu, Left slot,
-Right slot and Suit using their native sizes. Each slot keeps its own camera framing;
-zoom, pan, height, angle and lens controls affect only the selected slot. The left/right slot
-names identify the game's destinations, not the direction the portrait faces. Assignment uses
-the correct opposing camera views without mirroring the character's textures.
-One confirmation applies the complete set: all requested cooks must succeed before assignments
-are saved. Previous icons and their recipes remain available. Rebuild and install the mod to see
-the change in-game. **Create selected PNG…** remains available for manual editing and import.
-All four renders use the same captured pose. **Refresh captured pose** takes a new snapshot from
-the viewer. **Blue rim**, **Warm rim** and **White / key strength** control shared lighting independently. Camera reset
-affects only the selected slot; lighting has its own reset. Defaults use all four keyed template
-cameras, including the suit camera's torso height, distance and lens. The template's light
-positions, colours, world brightness, exposure, gamma and PBR Neutral response are used in
-the studio. Emitter powers are balanced on a consistent WebGL scale so the warm light does not
-overwhelm blue and white lighting. Materials and shadows can still differ from Blender's render.
+- **Surface / UV…** has settings for fabric and small details. **Reduce cape fuzz** makes a cape less fluffy.
+- Right-click a texture row and choose **Extract texture…** to save it as a PNG.
+- **Part UV set** in the 3D viewer only changes the preview.
 
-Open **Share a studio template** to name and **Export settings JSON…**. Share that
-`.icon-studio.json` file, then use **Import settings JSON…** in another studio. It contains
-the four cameras' adjustments and shared lighting only—not character assets, PNGs or project
-paths. Import changes the preview, not assigned icons. Unsupported or invalid files leave
-the current settings unchanged. Create and assign the icons when the imported preview is ready.
+### Keep the LEGO look { #native-lego-surface-detail }
 
-Batcomputer keeps both choices available, but the icon assignment window only offers a generated
-texture to a field with the matching role. Old experimental BC7/DXT5 outputs may look plausible in
-an extractor while decoding incorrectly in-game. After cooking:
+The game adds tiny scratches and grain to plastic by itself. Don't paint them into your textures, or you'll see them twice.
 
-1. Confirm the texture is present in the staged build.
-2. Confirm FModel can display it at the expected path.
-3. Test hover and selection in-game.
+For a helmet or cowl you modeled yourself, start with **Textured cowl / custom mesh (paired)**.
+
+## Faces
+
+Faces move, so they have separate layers for eyes, brows and mouth. Keep the character's own face part and change its material. If you delete the face and
+add another, it may stop moving.
+
+**Match the face.** Standard, Superhero, Joker '89, Mr. Freeze and FaceTex faces are all different. A material for one won't work on another.
+
+| You want to change | Start with |
+| --- | --- |
+| The mouth | **Animated mouth + left-eye donor** |
+| Both eyes | **Editable two-eye face**. Change both eye textures. |
+| Brows and prints under the eyes | **Bruce face print layers** |
+| A mouth under a cowl, with no eyes | **Joker '89 lower-face print — no eyes** |
+
+No single material lets you change both eyes **and** the mouth.
+
+Keep the see-through parts of eye and mouth images. The game uses them to decide what shows.
+
+![Face-aware material editor helpers](../assets/screenshots/face-helper-material-editor.jpg){ .bc-doc-shot loading=lazy }
+
+**See what's what:** in the 3D viewer, click the face and open **Material editor**. **Solo layer** shows one piece at a time, and **Restore face** brings
+the rest back.
+
+### Face image sizes { #face-detail-textures }
+
+Use the same size as the image you're replacing. A bigger one won't add detail.
+
+| Image | Type |
+| --- | --- |
+| Small prints and brows | Native 256×128 BC7 facial detail |
+| Moving eyes and mouth | Native 512px BC7 animated face art |
+| Full face paint, masks and wraps | Native 2K BC7 full face detail |
+| Small bumps | Native 128px BC5 facial normal |
+| Full face bumps | Native 512px BC5 face normal |
+
+Test a new face in a cutscene where someone talks. Some story scenes always use a set costume, so they won't show your suit.
+
+## UI icons
+
+A suit has four icons:
+
+| Icon | Size | Type |
+| --- | --- | --- |
+| Suit tile | 256px | Suit selector icon |
+| Menu, left and right portraits | 512px | Character icon |
+
+### Make them in Batcomputer
+
+1. Open the suit's **3D viewer** and choose **Icon studio**.
+2. Pick a layout, then zoom and move the camera. Each icon keeps its own camera.
+3. Change the light with **Blue rim**, **Warm rim** and **White / key strength**.
+4. Choose **Create and assign all character icons**, or **Create and assign selected icon** for one.
+5. Build the mod to see them in the game.
+
+Want to edit one first? Choose **Create selected PNG…**, change it, import it in **Textures** and pick it in **Set icons**.
+
+**Export settings JSON…** saves your camera and light setup, so you can use it again or share it.
 
 ![Suit icon assignment window](../assets/screenshots/suit-icons.jpg){ .bc-doc-shot loading=lazy }
 
-### Existing legacy textures
+Gadget icons work differently. See [Equipment icons](equipment-workshop.md#equipment-icons).
 
-Older tool-generated textures are rebuilt with the current complete-mip cooker when their saved PNG
-and profile are available. Batcomputer will not package an old output it cannot prove belongs to the
-current recipe. If the source PNG is missing or the project has no recorded profile, restore the PNG
-and use **Change cook profile** before building.
+## See your suit move { #movement-previews-in-the-3d-viewer }
 
-## Color masks and Red Brick previews
+In the 3D viewer, choose **Motion** and pick **Idle**, **Walk**, **Run** or another animation. **Rest pose** goes back to normal. Cloth and some face
+movement aren't shown.
 
-Playable characters and modded suits with a usable body Color Mask can preview the base game's
-Red Brick colours in the 3D viewer. This changes only the preview. Batcomputer does not create,
-register, unlock, or package custom Red Bricks.
+To make your own, see [Character animations](animations.md).<span id="create-an-animation-draft"></span>
 
-## Movement previews in the 3D viewer
+## Red Brick colors { #color-masks-and-red-brick-previews }
 
-Open a playable character or saved suit in the **3D viewer**, then choose **Motion** in the
-inspector. The viewer opens at Rest with normally visible parts shown. The searchable picker lists every `A_` sequence and `AM_` montage found under that
-character's base-game family, grouped by folder. **Idle**, **Walk**, and **Run** are cached for quick selection;
-other assets load from the installed game when selected. When matching body, hat, face and cape
-sequences exist, the viewer loads them together and samples them at the same normalized timeline
-position. Montages preview their first readable sequence segment, not the full montage or game
-event timing. Use **Play**, the scrub slider, speed control,
-and **Rest pose** to inspect the body and its attached parts. Face, cape and hat sequences target
-their own visible rigs when those meshes are present. A sequence for a rig absent from the current
-assembly (often a gadget or alternate prop) remains listed with an explanation instead of playing
-against the wrong mesh.
-With body clips, the bare head and face follow the head anchor and the cape follows its authored root
-if no matching cape sequence is present. Linked face, hat and cape sequences animate
-their own rigs while following the moving body; face clips also apply their sampled material
-curves so mouth and feature layers move with the bones. Asset-name pairing is approximate; the game
-AnimBlueprint may choose different tracks or timing in a particular state. Separate-display
-glider parts hide during motion and return at
-Rest pose. The viewer samples compatible sequences and keeps the root in place. It does not run
-Unreal's AnimBlueprint, montage composition, root motion,
-cloth, physics, or linked facial animation graph. This is a visual check, not a game-ready
-animation replacement; it does not change the project or installed mod.
-
-## Create an animation draft
-
-Choose **Create** in the same viewer to make a local animation draft on the character's native
-body rig. Find a bone, choose a frame on the 30 FPS timeline, and change its rotation or position
-offset. Changing a value sets a keyframe at that frame. Repeat on other frames and bones, then
-use **Play** to preview interpolation. **Remove key** deletes the selected bone's key at the
-current frame. Switching away from Create restores the normal Rest pose; returning keeps the
-draft and timeline position.
-
-**Save draft JSON** exports editable keyframes, and draft import reopens them on a matching rig.
-Keep that editable source. Saving a draft alone does not change the installed game: use
-**Cook animation draft**, assign the cooked clip to an exact slot, then rebuild the mod.
-See [Character animations](animations.md) for the native-rig reference, named bone groups,
-Blender-action import and cook/assignment workflow.
+Characters with a color mask can show the game's Red Brick colors in the 3D viewer. It's only a preview. You can't make new Red Bricks.

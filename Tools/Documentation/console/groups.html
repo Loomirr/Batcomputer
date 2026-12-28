@@ -1,0 +1,6 @@
+{% for g in sec.groups %}
+<div class="set">
+  <h3>{{ g.title }}</h3>
+  <ul>{% for i in g['items'] %}<li><a class="file{{ '' if i.d else ' is-short' }}" href="{{ (i.p ~ '/') | url }}"><b>{{ i.t }}</b>{% if i.d %}<span>{{ i.d }}</span>{% endif %}</a></li>{% endfor %}</ul>
+</div>
+{% endfor %}

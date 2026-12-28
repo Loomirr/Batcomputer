@@ -1,58 +1,49 @@
 # Report a problem
 
-Use the repository's [bug report form](https://github.com/Loomirr/Batcomputer/issues/new/choose).
+Use the [bug report form](https://github.com/Loomirr/Batcomputer/issues/new/choose) on GitHub.
 
 ## Include
 
-- Batcomputer version.
-- Current game build and mappings version/source date.
-- Whether Loomirr's LOTDK UE4SS works with another known-good custom suit.
-- Exact steps from launch to failure.
-- Expected result and actual result.
-- The relevant **Copy log** output from Batcomputer.
-- Relevant Loomirr's LOTDK UE4SS log lines for in-game failures.
-- A screenshot when the problem is visual.
-- Whether the problem reproduces after a cold game restart.
-- For an older project, whether you refreshed game assets, refreshed the part index, or rebased the
-  suit before the failure.
+- Your Batcomputer version.
+- Your game version and mappings version.
+- What you did, step by step.
+- What you expected, and what happened.
+- The text from **Diagnostics → Copy log**, from the first error on.
+- A screenshot, if you can see the problem.
+- Whether it still happens after restarting the game.
+
+If it goes wrong **in the game**, also say whether another custom suit works, and add the lines from the UE4SS log.
 
 ## For build failures
 
-Also include the build-check findings and the final build section. If possible, say whether the
-same suit builds without the newest texture, material, part, or custom mesh.
+Add the list from **Check mod**. Say whether it builds without your newest texture, material, part or model.
 
 ## For meshes or missing characters
 
-- **Skinned mesh:** give the native donor/component, Blender version and export settings. Include
-  the relevant `rig-comparison.json`, `import.log` and `cook.log` text. Say whether the problem
-  occurs at import, in the preview, or only under an in-game animation.
-- **Viewer:** identify native versus custom geometry, what is hidden in the assembly list,
-  and whether another character previews correctly. For vehicles, mention safe-preview settings.
-- **Character discovery:** include the character ID, pawn-tag family, selected game modes,
-  gameplay donor and installed framework version. State whether the default character or only an
-  extra suit is missing, and whether the complete registry/tag/trio bundle was installed.
-- **Updater:** include old/new app versions and the transaction's status/error text. Do not post
-  a whole workspace or recovery archive when a short log excerpt will do.
+| Problem | Also include |
+| --- | --- |
+| A custom FBX model | The original part it replaces, your Blender version, and the text of `rig-comparison.json`, `import.log` and `cook.log` |
+| The 3D viewer | Whether other characters show correctly, and whether the part is custom |
+| A missing character | Its ID, pawn-tag family, game mode, gameplay donor and framework version. Is the character missing, or only an extra suit? |
+| An update | Your old and new version, and the error text |
 
 ## Protect your machine and game data
 
-- Do not upload `.pak`, `.ucas`, `.utoc`, `.uasset`, `.uexp`, `.ubulk`, or extracted game assets.
-- Redact your Windows username and other personal folder names.
-- Project JSON and logs may contain absolute paths; inspect them before posting.
-- Package paths such as `/Game/Characters/...` and `/Game/Mods/...` are usually the most useful
-  identifiers and do not require uploading the asset itself.
+- Never upload game files, such as `.pak`, `.ucas`, `.utoc`, `.uasset`, `.uexp` or `.ubulk`.
+- Remove your Windows name and private folder names from logs and project files.
+- Paths that start with `/Game/` are safe to share and very helpful.
 
 ## A good minimal report
 
 ```text
 Batcomputer: 1.1.0
 Game/mappings: <build and date>
-Action: Build Mod
-Expected: release installs
-Actual: build check blocks the UIMD icon
-Reproduces: yes, after restart
-Asset refresh / rebase: current dump, part index refreshed, no rebase needed
+What I did: Build Mod
+Expected: the mod installs
+What happened: Check mod stops on the menu icon
+Happens again: yes, after a restart
+Refreshed game files: yes
 
-Relevant diagnostics:
+Log:
 <paste only the relevant lines>
 ```
