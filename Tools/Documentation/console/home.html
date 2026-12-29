@@ -11,7 +11,7 @@
 <link rel="canonical" href="{{ config.site_url }}">
 <link rel="stylesheet" href="stylesheets/console-map.css">
 <script>try{if(!sessionStorage.getItem('bc:on')&&!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.className='is-off'}catch{}</script>
-<script defer src="javascripts/home.js"></script>
+<script defer src="javascripts/home.js?v=music1"></script>
 </head>
 <body class="home">
 <a class="skip" href="#screen">Skip to the screen</a>
@@ -60,6 +60,7 @@
     <section class="ch" id="{{ sec.id }}" data-ch="{{ sec.id }}" hidden><h2>{{ sec.title }}</h2><p>{{ sec.line }}</p><div class="sets">{% include "groups.html" %}</div></section>
     {% endfor %}
     <section class="ch" id="search" data-ch="search" hidden><h2>Search</h2>{% include "finder.html" %}</section>
+    {% include "tune.html" %}
     <footer class="foot"><a href="https://loomirr.dev/">Loomirr</a><a href="{{ config.repo_url }}">GitHub</a><button class="quiet" type="button" data-sound hidden aria-pressed="true">Sound on</button><span class="pad-hint" hidden>A press · B back · Y search</span><small>{{ config.copyright }}</small></footer>
   </main></div>
 </div></div>

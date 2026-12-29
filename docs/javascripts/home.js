@@ -50,8 +50,8 @@
   const wait = ms => new Promise(r => setTimeout(r, calm.matches ? 0 : ms));
   async function power(on) {
     if (busy || on !== off()) return; busy = true; root.classList.remove('is-idle-off'); lever.setAttribute('aria-pressed', String(on)); play('lever');
-    if (on) { for (const i of [3, 2, 1, 0]) { angle(i); await wait(38); } await wait(150); play('boot'); root.classList.add('is-waking', 'is-moving'); root.classList.remove('is-off'); setTimeout(() => root.classList.remove('is-moving'), 60); lamps(); flash(); spinning(); say.textContent = 'Console on'; try { sessionStorage.setItem('bc:on', '1'); } catch {} setTimeout(() => root.classList.remove('is-waking'), 600); }
-    else { angle(0); play('off'); root.classList.add('is-off'); lamps(); spinning(); await wait(420); for (const i of [1, 2, 3, -1]) { angle(i); await wait(38); } root.classList.add('is-idle-off'); say.textContent = 'Console off'; }
+    if (on) { for (const i of [3, 2, 1, 0]) { angle(i); await wait(38); } await wait(150); play('boot'); root.classList.add('is-waking', 'is-moving'); root.classList.remove('is-off'); document.dispatchEvent(new Event('bc:power')); setTimeout(() => root.classList.remove('is-moving'), 60); lamps(); flash(); spinning(); say.textContent = 'Console on'; try { sessionStorage.setItem('bc:on', '1'); } catch {} setTimeout(() => root.classList.remove('is-waking'), 600); }
+    else { angle(0); play('off'); root.classList.add('is-off'); document.dispatchEvent(new Event('bc:power')); lamps(); spinning(); await wait(420); for (const i of [1, 2, 3, -1]) { angle(i); await wait(38); } root.classList.add('is-idle-off'); say.textContent = 'Console off'; }
     busy = false;
   }
   lever.addEventListener('click', () => power(off())); BC.lever = () => power(off());

@@ -2,6 +2,6 @@
 <html lang="en"><head>{% include "head.html" %}<title>Page not found · Batcomputer</title><meta name="robots" content="noindex"></head>
 <body class="reader is-list">{% set here = '' %}
 <div class="desk"><div class="screen"><div class="glass">
-<header class="top"><a class="logo" href="{{ nav.homepage.url | url }}"><img src="{{ 'assets/brand/Header3.png' | url }}" alt="Batcomputer home" width="1791" height="314"></a></header>
+<header class="top"><a class="logo" href="{{ nav.homepage.url | url }}"><img src="{{ 'assets/brand/Header3.png' | url }}" alt="Batcomputer home" width="1791" height="314"></a>{% include "tune.html" %}</header>
 <main id="paper" class="paper"><article class="text"><h1>No file here</h1><p>That page does not exist or has moved.</p><p><a href="{{ 'docs/' | url }}">See all guides</a> or <a href="{{ nav.homepage.url | url }}">go to the start</a>.</p></article></main>
 </div></div>{% include "dock.html" %}</div></body></html>

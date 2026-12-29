@@ -23,11 +23,9 @@ window.BC = (() => {
       if (name === 'off') { tone(0, 300, 40, .35, .12, 'triangle'); snap(0, 2200, .03, .4); }
     } catch {}
   }
-  for (const b of $$('[data-sound]')) {
-    const show = () => { b.textContent = muted ? 'Sound off' : 'Sound on'; b.setAttribute('aria-pressed', String(!muted)); };
-    b.hidden = false; show();
-    b.addEventListener('click', () => { muted = !muted; store.set('loomirr:sfx', muted ? 'off' : 'on'); show(); play('down'); });
-  }
+  const switches = $$('[data-sound]'), show = () => { for (const b of switches) { b.hidden = false; b.textContent = muted ? 'Sound off' : 'Sound on'; b.setAttribute('aria-pressed', String(!muted)); } };
+  function mute(on) { if (on === muted) return; muted = on; store.set('loomirr:sfx', on ? 'off' : 'on'); show(); play('down'); document.dispatchEvent(new Event('bc:mute')); }
+  show(); for (const b of switches) b.addEventListener('click', () => mute(!muted));
   addEventListener('pointerdown', e => { if (e.target.closest('.cap,.hot[data-key]')) play('down'); });
   addEventListener('pointerup', e => { if (e.target.closest('.cap,.hot[data-key]')) play('up'); });
 
@@ -91,7 +89,8 @@ window.BC = (() => {
   const able = 'a[href],button:not([disabled]),input,summary,[data-key]';
   const near = () => { const root = dialog?.open ? dialog : document; return $$(able, root).filter(e => e.checkVisibility?.({ visibilityProperty: true, opacityProperty: true }) ?? e.offsetParent).filter(e => !e.matches('.skip') && !e.closest('[inert]')); };
   function step(dir) {
-    const all = near(), cur = document.activeElement; if (!all.includes(cur)) { const f = $('.menu-list a,.ch.is-live a,.paper a,.files a[aria-current]') || all[0]; f?.focus(); return; }
+    const all = near(), cur = document.activeElement; if (cur?.type === 'range' && /left|right/.test(dir)) { cur.value = +cur.value + (dir === 'right' ? 5 : -5); cur.dispatchEvent(new Event('input')); return; }
+    if (!all.includes(cur)) { const f = $('.menu-list a,.ch.is-live a,.paper a,.files a[aria-current]') || all[0]; f?.focus(); return; }
     const c = cur.getBoundingClientRect(), cx = c.x + c.width / 2, cy = c.y + c.height / 2, [dx, dy] = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[dir]; let best, score = 1e9;
     for (const e of all) {
       if (e === cur) continue; const r = e.getBoundingClientRect(); if (!r.width) continue;
@@ -140,6 +139,6 @@ window.BC = (() => {
     for (const img of $$('img.bc-doc-shot')) { const a = document.createElement('a'); a.href = img.src; a.setAttribute('aria-label', 'Open full size: ' + img.alt); img.replaceWith(a); a.append(img); }
     if (!location.hash && innerWidth > 820) paper.focus({ preventScroll: true });
   }
-  const api = { $, $$, calm, play, step, near, set openSearch(f) { openSearch = f; } };
+  const api = { $, $$, calm, play, step, near, mute, get muted() { return muted; }, set openSearch(f) { openSearch = f; } };
   setTimeout(wake); return api;
 })();

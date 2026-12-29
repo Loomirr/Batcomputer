@@ -21,7 +21,8 @@
   <div class="screen"><div class="glass">
     <header class="top">
       <a class="logo" href="{{ nav.homepage.url | url }}"><img src="{{ 'assets/brand/Header3.png' | url }}" alt="Batcomputer home" width="1791" height="314"></a>
-      <details class="menu"><summary>{{ ns.sec.title if ns.sec else 'All guides' }}</summary><div class="menu-in">{% if ns.sec %}{% set sec = ns.sec %}{% include "groups.html" %}{% endif %}<a class="file is-short" href="{{ 'docs/' | url }}"><b>All guides</b></a></div></details>
+      <details class="menu"><summary>{{ ns.sec.title if ns.sec else 'All guides' }}</summary><div class="menu-in">{% if ns.sec %}{% set sec = ns.sec %}{% include "groups.html" %}{% endif %}<a class="file is-short" href="{{ 'docs/' | url }}"><b>All guides</b></a><button class="quiet" type="button" data-sound hidden aria-pressed="true">Sound on</button></div></details>
+      {% include "tune.html" %}
       <button class="quiet" type="button" data-sound hidden aria-pressed="true">Sound on</button>
       <a class="quiet gh" href="{{ config.repo_url }}">GitHub</a>
     </header>
